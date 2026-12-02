@@ -1,0 +1,538 @@
+{
+  "source": "Zvoleff et al., Trends.Earth SDG Indicator 15.3.1 Datasets, version 1.2",
+  "source_url": "https://doi.org/10.5281/zenodo.17514520",
+  "license": "CC BY 4.0",
+  "boundaries": "geoBoundaries MNG ADM1, OpenStreetMap and Wambacher, 2017, ODbL 1.0",
+  "boundaries_url": "https://www.geoboundaries.org/",
+  "method": "Pixel-center rasterization; WGS84 geodesic pixel areas; no-data excluded.",
+  "records": [
+    {
+      "aimag_name": "Uvs",
+      "year": 2015,
+      "period": "2000–2015",
+      "valid_area_sqkm": 63851.99,
+      "degraded_area_sqkm": 11033.39,
+      "degraded_percent": 17.28
+    },
+    {
+      "aimag_name": "Hovd",
+      "year": 2015,
+      "period": "2000–2015",
+      "valid_area_sqkm": 73770.23,
+      "degraded_area_sqkm": 1743.43,
+      "degraded_percent": 2.36
+    },
+    {
+      "aimag_name": "Dzavhan",
+      "year": 2015,
+      "period": "2000–2015",
+      "valid_area_sqkm": 81508.69,
+      "degraded_area_sqkm": 8865.36,
+      "degraded_percent": 10.88
+    },
+    {
+      "aimag_name": "Bulgan",
+      "year": 2015,
+      "period": "2000–2015",
+      "valid_area_sqkm": 48343.78,
+      "degraded_area_sqkm": 4132.04,
+      "degraded_percent": 8.55
+    },
+    {
+      "aimag_name": "Dornogovi",
+      "year": 2015,
+      "period": "2000–2015",
+      "valid_area_sqkm": 110042.82,
+      "degraded_area_sqkm": 16256.83,
+      "degraded_percent": 14.77
+    },
+    {
+      "aimag_name": "Ulaanbaatar",
+      "year": 2015,
+      "period": "2000–2015",
+      "valid_area_sqkm": 4757.32,
+      "degraded_area_sqkm": 557.15,
+      "degraded_percent": 11.71
+    },
+    {
+      "aimag_name": "Govĭ-Sümber",
+      "year": 2015,
+      "period": "2000–2015",
+      "valid_area_sqkm": 5317.45,
+      "degraded_area_sqkm": 167.03,
+      "degraded_percent": 3.14
+    },
+    {
+      "aimag_name": "Sühbaatar",
+      "year": 2015,
+      "period": "2000–2015",
+      "valid_area_sqkm": 81922.29,
+      "degraded_area_sqkm": 2197.83,
+      "degraded_percent": 2.68
+    },
+    {
+      "aimag_name": "Govi-Altay",
+      "year": 2015,
+      "period": "2000–2015",
+      "valid_area_sqkm": 140281.36,
+      "degraded_area_sqkm": 2611.43,
+      "degraded_percent": 1.86
+    },
+    {
+      "aimag_name": "Orhon",
+      "year": 2015,
+      "period": "2000–2015",
+      "valid_area_sqkm": 727.95,
+      "degraded_area_sqkm": 62.88,
+      "degraded_percent": 8.64
+    },
+    {
+      "aimag_name": "Arhangay",
+      "year": 2015,
+      "period": "2000–2015",
+      "valid_area_sqkm": 54798.09,
+      "degraded_area_sqkm": 3460.78,
+      "degraded_percent": 6.32
+    },
+    {
+      "aimag_name": "Bayanhongor",
+      "year": 2015,
+      "period": "2000–2015",
+      "valid_area_sqkm": 116447.42,
+      "degraded_area_sqkm": 2043.54,
+      "degraded_percent": 1.75
+    },
+    {
+      "aimag_name": "Dundgovi",
+      "year": 2015,
+      "period": "2000–2015",
+      "valid_area_sqkm": 73379.74,
+      "degraded_area_sqkm": 2769.57,
+      "degraded_percent": 3.77
+    },
+    {
+      "aimag_name": "Ömnögovi",
+      "year": 2015,
+      "period": "2000–2015",
+      "valid_area_sqkm": 164132.34,
+      "degraded_area_sqkm": 4648.18,
+      "degraded_percent": 2.83
+    },
+    {
+      "aimag_name": "Övörhangay",
+      "year": 2015,
+      "period": "2000–2015",
+      "valid_area_sqkm": 62983.09,
+      "degraded_area_sqkm": 692.43,
+      "degraded_percent": 1.1
+    },
+    {
+      "aimag_name": "Töv",
+      "year": 2015,
+      "period": "2000–2015",
+      "valid_area_sqkm": 72889.19,
+      "degraded_area_sqkm": 5040.86,
+      "degraded_percent": 6.92
+    },
+    {
+      "aimag_name": "Dornod",
+      "year": 2015,
+      "period": "2000–2015",
+      "valid_area_sqkm": 123786.74,
+      "degraded_area_sqkm": 1501.77,
+      "degraded_percent": 1.21
+    },
+    {
+      "aimag_name": "Selenge",
+      "year": 2015,
+      "period": "2000–2015",
+      "valid_area_sqkm": 41877.88,
+      "degraded_area_sqkm": 4858.12,
+      "degraded_percent": 11.6
+    },
+    {
+      "aimag_name": "Hövsgöl",
+      "year": 2015,
+      "period": "2000–2015",
+      "valid_area_sqkm": 98734.24,
+      "degraded_area_sqkm": 17672.14,
+      "degraded_percent": 17.9
+    },
+    {
+      "aimag_name": "Bayan-Ölgiy",
+      "year": 2015,
+      "period": "2000–2015",
+      "valid_area_sqkm": 44687.4,
+      "degraded_area_sqkm": 1611.93,
+      "degraded_percent": 3.61
+    },
+    {
+      "aimag_name": "Darhan-Uul",
+      "year": 2015,
+      "period": "2000–2015",
+      "valid_area_sqkm": 3794.28,
+      "degraded_area_sqkm": 367.86,
+      "degraded_percent": 9.7
+    },
+    {
+      "aimag_name": "Hentiy",
+      "year": 2015,
+      "period": "2000–2015",
+      "valid_area_sqkm": 81278.76,
+      "degraded_area_sqkm": 3936.7,
+      "degraded_percent": 4.84
+    },
+    {
+      "aimag_name": "Uvs",
+      "year": 2019,
+      "period": "2004–2019",
+      "valid_area_sqkm": 63857.52,
+      "degraded_area_sqkm": 2576.0,
+      "degraded_percent": 4.03
+    },
+    {
+      "aimag_name": "Hovd",
+      "year": 2019,
+      "period": "2004–2019",
+      "valid_area_sqkm": 73770.37,
+      "degraded_area_sqkm": 10366.47,
+      "degraded_percent": 14.05
+    },
+    {
+      "aimag_name": "Dzavhan",
+      "year": 2019,
+      "period": "2004–2019",
+      "valid_area_sqkm": 81508.65,
+      "degraded_area_sqkm": 8489.42,
+      "degraded_percent": 10.42
+    },
+    {
+      "aimag_name": "Bulgan",
+      "year": 2019,
+      "period": "2004–2019",
+      "valid_area_sqkm": 48343.74,
+      "degraded_area_sqkm": 6557.28,
+      "degraded_percent": 13.56
+    },
+    {
+      "aimag_name": "Dornogovi",
+      "year": 2019,
+      "period": "2004–2019",
+      "valid_area_sqkm": 110042.82,
+      "degraded_area_sqkm": 1518.95,
+      "degraded_percent": 1.38
+    },
+    {
+      "aimag_name": "Ulaanbaatar",
+      "year": 2019,
+      "period": "2004–2019",
+      "valid_area_sqkm": 4757.32,
+      "degraded_area_sqkm": 338.69,
+      "degraded_percent": 7.12
+    },
+    {
+      "aimag_name": "Govĭ-Sümber",
+      "year": 2019,
+      "period": "2004–2019",
+      "valid_area_sqkm": 5317.36,
+      "degraded_area_sqkm": 86.35,
+      "degraded_percent": 1.62
+    },
+    {
+      "aimag_name": "Sühbaatar",
+      "year": 2019,
+      "period": "2004–2019",
+      "valid_area_sqkm": 81922.29,
+      "degraded_area_sqkm": 7358.06,
+      "degraded_percent": 8.98
+    },
+    {
+      "aimag_name": "Govi-Altay",
+      "year": 2019,
+      "period": "2004–2019",
+      "valid_area_sqkm": 140282.07,
+      "degraded_area_sqkm": 9040.28,
+      "degraded_percent": 6.44
+    },
+    {
+      "aimag_name": "Orhon",
+      "year": 2019,
+      "period": "2004–2019",
+      "valid_area_sqkm": 727.78,
+      "degraded_area_sqkm": 261.35,
+      "degraded_percent": 35.91
+    },
+    {
+      "aimag_name": "Arhangay",
+      "year": 2019,
+      "period": "2004–2019",
+      "valid_area_sqkm": 54798.09,
+      "degraded_area_sqkm": 3347.85,
+      "degraded_percent": 6.11
+    },
+    {
+      "aimag_name": "Bayanhongor",
+      "year": 2019,
+      "period": "2004–2019",
+      "valid_area_sqkm": 116447.42,
+      "degraded_area_sqkm": 7995.99,
+      "degraded_percent": 6.87
+    },
+    {
+      "aimag_name": "Dundgovi",
+      "year": 2019,
+      "period": "2004–2019",
+      "valid_area_sqkm": 73379.74,
+      "degraded_area_sqkm": 431.6,
+      "degraded_percent": 0.59
+    },
+    {
+      "aimag_name": "Ömnögovi",
+      "year": 2019,
+      "period": "2004–2019",
+      "valid_area_sqkm": 164132.34,
+      "degraded_area_sqkm": 464.06,
+      "degraded_percent": 0.28
+    },
+    {
+      "aimag_name": "Övörhangay",
+      "year": 2019,
+      "period": "2004–2019",
+      "valid_area_sqkm": 62983.09,
+      "degraded_area_sqkm": 3830.09,
+      "degraded_percent": 6.08
+    },
+    {
+      "aimag_name": "Töv",
+      "year": 2019,
+      "period": "2004–2019",
+      "valid_area_sqkm": 72889.19,
+      "degraded_area_sqkm": 7465.92,
+      "degraded_percent": 10.24
+    },
+    {
+      "aimag_name": "Dornod",
+      "year": 2019,
+      "period": "2004–2019",
+      "valid_area_sqkm": 123786.48,
+      "degraded_area_sqkm": 18853.6,
+      "degraded_percent": 15.23
+    },
+    {
+      "aimag_name": "Selenge",
+      "year": 2019,
+      "period": "2004–2019",
+      "valid_area_sqkm": 41877.88,
+      "degraded_area_sqkm": 4587.88,
+      "degraded_percent": 10.96
+    },
+    {
+      "aimag_name": "Hövsgöl",
+      "year": 2019,
+      "period": "2004–2019",
+      "valid_area_sqkm": 98734.31,
+      "degraded_area_sqkm": 11076.91,
+      "degraded_percent": 11.22
+    },
+    {
+      "aimag_name": "Bayan-Ölgiy",
+      "year": 2019,
+      "period": "2004–2019",
+      "valid_area_sqkm": 44696.62,
+      "degraded_area_sqkm": 1850.49,
+      "degraded_percent": 4.14
+    },
+    {
+      "aimag_name": "Darhan-Uul",
+      "year": 2019,
+      "period": "2004–2019",
+      "valid_area_sqkm": 3794.28,
+      "degraded_area_sqkm": 282.37,
+      "degraded_percent": 7.44
+    },
+    {
+      "aimag_name": "Hentiy",
+      "year": 2019,
+      "period": "2004–2019",
+      "valid_area_sqkm": 81278.71,
+      "degraded_area_sqkm": 3917.83,
+      "degraded_percent": 4.82
+    },
+    {
+      "aimag_name": "Uvs",
+      "year": 2023,
+      "period": "2008–2023",
+      "valid_area_sqkm": 63858.86,
+      "degraded_area_sqkm": 12800.73,
+      "degraded_percent": 20.05
+    },
+    {
+      "aimag_name": "Hovd",
+      "year": 2023,
+      "period": "2008–2023",
+      "valid_area_sqkm": 73772.77,
+      "degraded_area_sqkm": 13335.42,
+      "degraded_percent": 18.08
+    },
+    {
+      "aimag_name": "Dzavhan",
+      "year": 2023,
+      "period": "2008–2023",
+      "valid_area_sqkm": 81508.98,
+      "degraded_area_sqkm": 20100.35,
+      "degraded_percent": 24.66
+    },
+    {
+      "aimag_name": "Bulgan",
+      "year": 2023,
+      "period": "2008–2023",
+      "valid_area_sqkm": 48343.74,
+      "degraded_area_sqkm": 7000.15,
+      "degraded_percent": 14.48
+    },
+    {
+      "aimag_name": "Dornogovi",
+      "year": 2023,
+      "period": "2008–2023",
+      "valid_area_sqkm": 110042.82,
+      "degraded_area_sqkm": 12392.22,
+      "degraded_percent": 11.26
+    },
+    {
+      "aimag_name": "Ulaanbaatar",
+      "year": 2023,
+      "period": "2008–2023",
+      "valid_area_sqkm": 4757.32,
+      "degraded_area_sqkm": 274.26,
+      "degraded_percent": 5.76
+    },
+    {
+      "aimag_name": "Govĭ-Sümber",
+      "year": 2023,
+      "period": "2008–2023",
+      "valid_area_sqkm": 5317.36,
+      "degraded_area_sqkm": 110.07,
+      "degraded_percent": 2.07
+    },
+    {
+      "aimag_name": "Sühbaatar",
+      "year": 2023,
+      "period": "2008–2023",
+      "valid_area_sqkm": 81922.24,
+      "degraded_area_sqkm": 14475.01,
+      "degraded_percent": 17.67
+    },
+    {
+      "aimag_name": "Govi-Altay",
+      "year": 2023,
+      "period": "2008–2023",
+      "valid_area_sqkm": 140279.92,
+      "degraded_area_sqkm": 9414.03,
+      "degraded_percent": 6.71
+    },
+    {
+      "aimag_name": "Orhon",
+      "year": 2023,
+      "period": "2008–2023",
+      "valid_area_sqkm": 727.95,
+      "degraded_area_sqkm": 58.65,
+      "degraded_percent": 8.06
+    },
+    {
+      "aimag_name": "Arhangay",
+      "year": 2023,
+      "period": "2008–2023",
+      "valid_area_sqkm": 54798.09,
+      "degraded_area_sqkm": 4330.61,
+      "degraded_percent": 7.9
+    },
+    {
+      "aimag_name": "Bayanhongor",
+      "year": 2023,
+      "period": "2008–2023",
+      "valid_area_sqkm": 116445.91,
+      "degraded_area_sqkm": 5673.95,
+      "degraded_percent": 4.87
+    },
+    {
+      "aimag_name": "Dundgovi",
+      "year": 2023,
+      "period": "2008–2023",
+      "valid_area_sqkm": 73379.74,
+      "degraded_area_sqkm": 6694.18,
+      "degraded_percent": 9.12
+    },
+    {
+      "aimag_name": "Ömnögovi",
+      "year": 2023,
+      "period": "2008–2023",
+      "valid_area_sqkm": 164132.34,
+      "degraded_area_sqkm": 26291.45,
+      "degraded_percent": 16.02
+    },
+    {
+      "aimag_name": "Övörhangay",
+      "year": 2023,
+      "period": "2008–2023",
+      "valid_area_sqkm": 62983.09,
+      "degraded_area_sqkm": 6229.53,
+      "degraded_percent": 9.89
+    },
+    {
+      "aimag_name": "Töv",
+      "year": 2023,
+      "period": "2008–2023",
+      "valid_area_sqkm": 72889.19,
+      "degraded_area_sqkm": 5319.13,
+      "degraded_percent": 7.3
+    },
+    {
+      "aimag_name": "Dornod",
+      "year": 2023,
+      "period": "2008–2023",
+      "valid_area_sqkm": 123786.36,
+      "degraded_area_sqkm": 3797.41,
+      "degraded_percent": 3.07
+    },
+    {
+      "aimag_name": "Selenge",
+      "year": 2023,
+      "period": "2008–2023",
+      "valid_area_sqkm": 41877.88,
+      "degraded_area_sqkm": 3544.53,
+      "degraded_percent": 8.46
+    },
+    {
+      "aimag_name": "Hövsgöl",
+      "year": 2023,
+      "period": "2008–2023",
+      "valid_area_sqkm": 98734.27,
+      "degraded_area_sqkm": 10562.45,
+      "degraded_percent": 10.7
+    },
+    {
+      "aimag_name": "Bayan-Ölgiy",
+      "year": 2023,
+      "period": "2008–2023",
+      "valid_area_sqkm": 44704.0,
+      "degraded_area_sqkm": 6568.24,
+      "degraded_percent": 14.69
+    },
+    {
+      "aimag_name": "Darhan-Uul",
+      "year": 2023,
+      "period": "2008–2023",
+      "valid_area_sqkm": 3794.28,
+      "degraded_area_sqkm": 381.11,
+      "degraded_percent": 10.04
+    },
+    {
+      "aimag_name": "Hentiy",
+      "year": 2023,
+      "period": "2008–2023",
+      "valid_area_sqkm": 81278.71,
+      "degraded_area_sqkm": 4426.36,
+      "degraded_percent": 5.45
+    }
+  ]
+}

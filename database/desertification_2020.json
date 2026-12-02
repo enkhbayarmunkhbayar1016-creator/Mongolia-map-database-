@@ -1,0 +1,15 @@
+{
+  "year": 2020,
+  "regions": {
+    "Arhangay": {
+      "affected_percent": 82.6,
+      "weak_percent": 45.0,
+      "moderate_percent": 28.5,
+      "strong_percent": 8.5,
+      "very_strong_percent": 0.6,
+      "territory_thousand_sqkm": 55.3
+    }
+  },
+  "assessment_source": "https://montsame.mn/mn/read/315494",
+  "territory_source": "https://data.1212.mn/pxweb/en/NSO/NSO__Regional%20development__Territory,%20administrative%20units/DT_NSO_0100_001V1.px/"
+}
