@@ -17,6 +17,7 @@ LIVESTOCK_PATH = DATABASE_DIR / "nso_livestock_2002_2025.json"
 LAND_PATH = DATABASE_DIR / "nso_land_degradation_2003_2022.json"
 DESERT_PATH = DATABASE_DIR / "desertification_2020.json"
 SATELLITE_LAND_PATH = DATABASE_DIR / "trends_earth_land_degradation.json"
+QGIS_LAND_PATH = DATABASE_DIR / "qgis_land_comparison.json"
 NATIONAL_PRECIPITATION_PATH = DATABASE_DIR / "cckp_national_precipitation.json"
 AREA_CLIMATE_PATH = DATABASE_DIR / "cckp_mongolia_climate.json"
 MINING_WORK_PATH = DATABASE_DIR / "mrpam_mining_work_area.json"
@@ -212,6 +213,8 @@ def _load_land_degradation():
 land_degradation = _load_land_degradation()
 with SATELLITE_LAND_PATH.open(encoding="utf-8") as file:
     satellite_land = json.load(file)
+with QGIS_LAND_PATH.open(encoding="utf-8") as file:
+    qgis_land = json.load(file)
 
 
 def _get_gpkg_layers():
@@ -249,7 +252,7 @@ def api_summary():
 
 @app.get("/healthz")
 def health_check():
-    if livestock.empty or not land_degradation or not satellite_land["records"] or not LIVESTOCK_PATH.is_file() or not LAND_PATH.is_file() or not SATELLITE_LAND_PATH.is_file() or not GPKG_PATH.is_file():
+    if livestock.empty or not land_degradation or not satellite_land["records"] or not qgis_land["records"] or not LIVESTOCK_PATH.is_file() or not LAND_PATH.is_file() or not SATELLITE_LAND_PATH.is_file() or not QGIS_LAND_PATH.is_file() or not GPKG_PATH.is_file():
         raise HTTPException(status_code=503, detail="Required atlas data is unavailable")
     return {"status": "ok"}
 
@@ -332,6 +335,13 @@ def get_satellite_land(aimag: str | None = None, aimags: str | None = None, year
         and (end_year is None or row["year"] <= end_year)
     ]
     return {"records": sorted(records, key=lambda row: (row["year"], row["aimag_name"])), "unit": "km²"}
+
+
+@app.get("/api/qgis-land-comparison")
+def get_qgis_land_comparison(aimags: str | None = None):
+    names = {name.strip().casefold() for name in aimags.split(",") if name.strip()} if aimags else set()
+    records = [row for row in qgis_land["records"] if not names or row["aimag_name"].casefold() in names]
+    return {"records": records, "unit": "km²"}
 
 
 @app.get("/api/environment")
@@ -631,7 +641,7 @@ HTML_PAGE = """
       box-shadow: inset 0 0 0 1px rgba(255,255,255,0.04);
     }
     .aimag-map { width: 100%; height: auto; min-height: 260px; scroll-margin-top: 6rem; }
-    .aimag-map-path { stroke: #1c1512; stroke-width: 1.5; cursor: pointer; transition: fill 0.15s ease, stroke 0.15s ease; }
+    .aimag-map-path { stroke: #1c1512; stroke-width: 1.5; vector-effect: non-scaling-stroke; cursor: pointer; transition: fill 0.15s ease, stroke 0.15s ease; }
     .aimag-map-path:hover, .aimag-map-path:focus { fill: #f59e0b !important; stroke: #fff; stroke-width: 2.5; outline: none; }
     .aimag-map-path.selected { stroke: #fff; stroke-width: 3; }
     .aimag-map-label { fill: #fff8eb; font-size: 11px; font-weight: 600; text-anchor: middle; paint-order: stroke; stroke: #1c1512; stroke-width: 2.5px; stroke-linejoin: round; pointer-events: none; }
@@ -766,7 +776,7 @@ HTML_PAGE = """
         <div class="flex flex-wrap items-center justify-between gap-3 mb-3">
           <div>
             <h2 class="text-base font-bold text-desert-100"><i class="fa-solid fa-map text-accent-gold mr-2"></i> Монгол Улсын Аймгуудын Зураг</h2>
-            <p class="text-xs text-desert-300 mt-1">Аймаг дээр дарж Атлас болон Мэдээллийн сангийн өгөгдлийг сонгоно уу.</p>
+            <p class="text-xs text-desert-300 mt-1">Аймаг дээр дарж сонгоно; нэг аймаг сонгоход зураг томорно.</p>
           </div>
           <div class="flex items-center gap-3">
             <span id="atlas-map-selected" class="text-xs text-accent-gold">Бүх аймаг</span>
@@ -776,7 +786,20 @@ HTML_PAGE = """
         <div class="rounded-xl border border-desert-border/60 bg-desert-dark/60 p-2 overflow-hidden">
           <svg id="atlas-aimag-map" class="aimag-map" viewBox="0 0 960 500" role="group" aria-label="Монгол Улсын аймгуудын сонголттой зураг"></svg>
         </div>
-        <p class="text-[11px] text-desert-400 mt-2">Зөвхөн аймгийн хил; өнгө нь цөлжилтийн түвшин биш.</p>
+        <div class="flex flex-wrap items-center gap-3 mt-3">
+          <label for="land-map-year" class="text-xs text-desert-300">Үнэлгээний үе</label>
+          <select id="land-map-year" class="bg-desert-card border border-desert-border text-desert-100 text-xs rounded-xl px-3 py-2">
+            <option value="2015">2000–2015 суурь</option>
+            <option value="2019">2019, суурьтай харьцуулсан</option>
+            <option value="2023">2023, суурьтай харьцуулсан</option>
+          </select>
+          <button type="button" id="land-map-play" aria-pressed="false" class="text-xs px-3 py-2 rounded-xl border border-desert-border text-desert-100">▶ Ээлжлэн үзүүлэх</button>
+          <span class="text-xs text-desert-300"><span class="inline-block w-3 h-3 rounded-sm bg-[#d95f3b]"></span> Доройтсон гэж ангилсан</span>
+          <span class="text-xs text-desert-300"><span class="inline-block w-3 h-3 rounded-sm bg-[#5f806c]"></span> Бусад хүчинтэй төлөв</span>
+          <span class="text-xs text-desert-300">Бараан: мэдээлэлгүй / сонголтоос гадуур</span>
+        </div>
+        <p class="text-[11px] text-desert-400 mt-2">Хиймэл дагуулын газрын доройтлын үнэлгээ; цөлжилтийн албан ёсны зураг биш. Зөвхөн гурван үнэлгээг ээлжлүүлнэ, бодит цагийн болон жилийн хэмжилт биш. Өнгө буурах нь бодит сэргэлтийг батлахгүй. Зургийг жижигрүүлсэн тул талбай хэмжихэд ашиглахгүй. Зургийн үе нь доорх бусад шүүлтээс тусдаа.</p>
+        <p id="land-map-status" class="text-xs text-desert-300 mt-1" aria-live="polite"></p>
       </div>
 
       <div class="rounded-2xl border border-desert-border bg-desert-panel p-5 space-y-3">
@@ -814,7 +837,7 @@ HTML_PAGE = """
             <select id="filter-end-year" class="bg-desert-card border border-desert-border text-desert-100 text-xs rounded-xl px-3 py-2 outline-none focus:border-accent-gold transition"></select>
           </div>
         </div>
-        <p class="text-xs text-desert-300 mt-3">2002–2025 он нь мал тооллогын хугацаа. Газрын доройтлын хиймэл дагуулын үнэлгээ 2015, 2019, 2023 онд төгссөн хугацаагаар бий.</p>
+        <p class="text-xs text-desert-300 mt-3">2002–2025 он нь мал тооллогын хугацаа. Газрын доройтлын хиймэл дагуулын үнэлгээ 2015 оны суурь болон түүнтэй харьцуулсан 2019, 2023 оны байдлаар бий.</p>
       </div>
 
       <div class="rounded-2xl border-2 border-accent-gold bg-desert-panel p-5 glow-amber">
@@ -899,7 +922,7 @@ HTML_PAGE = """
             <h2 class="text-lg font-semibold text-desert-100">Доройтсон газрын талбай — хиймэл дагуулын үнэлгээ</h2>
             <span id="atlas-selected" class="text-xs uppercase tracking-[0.14em] text-desert-400">Бүх аймаг</span>
           </div>
-          <p class="text-xs text-desert-300 mb-3">Төгсгөлийн оноор харуулсан давхцсан хугацааны үнэлгээ, км². Цөлжилтийн албан ёсны талбай биш. Сарын сонголт нөлөөлөхгүй. Малын шалтгаант нөлөө гэж үзэхгүй.</p>
+          <p class="text-xs text-desert-300 mb-3">2015 оны суурь үнэлгээ ба түүнтэй харьцуулсан 2019, 2023 оны газрын байдлын хиймэл дагуулын тооцоо, км². Бодит сэргэлтийг батлахгүй; цөлжилтийн албан ёсны талбай биш. Сарын сонголт нөлөөлөхгүй. Малын шалтгаант нөлөө гэж үзэхгүй.</p>
           <div class="h-[340px]">
             <canvas id="atlas-chart"></canvas>
           </div>
@@ -934,8 +957,8 @@ HTML_PAGE = """
     <section id="compare" class="tab-content">
       <div class="rounded-2xl border border-desert-border bg-desert-panel p-5">
         <h2 class="text-lg font-semibold text-desert-100 mb-2">Аймгуудын газрын доройтлыг харьцуулах</h2>
-        <p class="text-xs text-desert-300 mb-4">Доройтсон талбай, км². 2015 (2000–2015), 2019 (2004–2019), 2023 (2008–2023) хугацааны үнэлгээ; цөлжилт эсвэл малын шалтгаант нөлөөний хэмжилт биш.</p>
-        <div class="grid grid-cols-1 md:grid-cols-4 gap-4 mb-5">
+        <p class="text-xs text-desert-300 mb-4">QGIS төслийн газрын доройтлын нэг суурь үнэлгээ, км². Газрын бүтээмж 2001–2012, харин газрын бүрхэвч ба хөрсний органик нүүрстөрөгч 2001–2022 оны мэдээлэлтэй: оролтын хугацаа зөрүүтэй тул дүнг болгоомжтой тайлбарлана. Энэ нь цөлжилтийн албан ёсны хэмжилт эсвэл жилийн цуваа биш; атласын бусад хиймэл дагуулын үнэлгээтэй шууд харьцуулахгүй.</p>
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4 mb-5">
           <label class="flex flex-col text-[10px] text-desert-400 font-semibold uppercase tracking-wider">
             1-р аймаг
             <select id="compare-a" class="mt-2 bg-desert-card border border-desert-border text-desert-100 text-xs rounded-xl px-3 py-2 outline-none focus:border-accent-gold transition"></select>
@@ -943,14 +966,6 @@ HTML_PAGE = """
           <label class="flex flex-col text-[10px] text-desert-400 font-semibold uppercase tracking-wider">
             2-р аймаг
             <select id="compare-b" class="mt-2 bg-desert-card border border-desert-border text-desert-100 text-xs rounded-xl px-3 py-2 outline-none focus:border-accent-gold transition"></select>
-          </label>
-          <label class="flex flex-col text-[10px] text-desert-400 font-semibold uppercase tracking-wider">
-            Эхлэх он
-            <select id="compare-start-year" class="mt-2 bg-desert-card border border-desert-border text-desert-100 text-xs rounded-xl px-3 py-2 outline-none focus:border-accent-gold transition"></select>
-          </label>
-          <label class="flex flex-col text-[10px] text-desert-400 font-semibold uppercase tracking-wider">
-            Дуусгах он
-            <select id="compare-end-year" class="mt-2 bg-desert-card border border-desert-border text-desert-100 text-xs rounded-xl px-3 py-2 outline-none focus:border-accent-gold transition"></select>
           </label>
         </div>
         <div class="h-[350px]"><canvas id="compare-chart"></canvas></div>
@@ -982,7 +997,7 @@ HTML_PAGE = """
             <h2 class="text-lg font-bold text-desert-100 flex items-center">
               <i class="fa-solid fa-database text-accent-gold mr-2.5"></i> Мэдээллийн сан
             </h2>
-            <p class="text-xs text-desert-300 mt-1">Хиймэл дагуулын газрын доройтлын хугацаат үнэлгээ. Сарын шүүлт энэ өгөгдөлд нөлөөлөхгүй.</p>
+            <p class="text-xs text-desert-300 mt-1">2015 оны суурь ба түүнтэй харьцуулсан 2019, 2023 оны газрын байдлын хиймэл дагуулын үнэлгээ. Албан ёсны цөлжилтийн талбай биш. Сарын шүүлт нөлөөлөхгүй.</p>
           </div>
           <div class="flex flex-wrap items-center gap-3">
             <label class="flex flex-col gap-1 text-[10px] text-desert-400 font-semibold">
@@ -1252,6 +1267,10 @@ HTML_PAGE = """
     const databasePageSize = 25;
     let aimagMapFeatures = [];
     let aimagMapBounds = null;
+    let landMapManifest = null;
+    let landMapManifestRequest = null;
+    let landMapTimer = null;
+    let aimagMapRequest = 0;
     const aimagNames = {
       'Arhangay': 'Архангай', 'Bayanhongor': 'Баянхонгор', 'Övörhangay': 'Өвөрхангай',
       'Bayan-Ölgiy': 'Баян-Өлгий', 'Govi-Altay': 'Говь-Алтай', 'Dzavhan': 'Завхан',
@@ -1266,6 +1285,7 @@ HTML_PAGE = """
     const allTabs = ['home', 'atlas', 'compare', 'database', 'resources', 'methodology'];
 
     function setActiveTab(tab) {
+      if (tab !== 'atlas') stopLandMap();
       allTabs.forEach(name => {
         document.getElementById(name)?.classList.toggle('active', name === tab);
       });
@@ -1304,6 +1324,22 @@ HTML_PAGE = """
     document.getElementById('btn-prev-page').addEventListener('click', () => changeDatabasePage(-1));
     document.getElementById('btn-next-page').addEventListener('click', () => changeDatabasePage(1));
     document.getElementById('export-csv').addEventListener('click', exportDatabaseCsv);
+    document.getElementById('land-map-year').addEventListener('change', () => updateLandMapFrame());
+    document.getElementById('land-map-play').addEventListener('click', () => {
+      if (landMapTimer) {
+        stopLandMap();
+        return;
+      }
+      if (!landMapManifest) return;
+      const button = document.getElementById('land-map-play');
+      button.textContent = '❚❚ Зогсоох';
+      button.setAttribute('aria-pressed', 'true');
+      landMapTimer = setInterval(() => {
+        const select = document.getElementById('land-map-year');
+        select.selectedIndex = (select.selectedIndex + 1) % select.options.length;
+        updateLandMapFrame();
+      }, 2000);
+    });
     document.getElementById('atlas-show-all-years').addEventListener('click', () => {
       state.year = 'ALL';
       const start = document.getElementById('filter-start-year');
@@ -1408,8 +1444,6 @@ HTML_PAGE = """
         populateSelect(document.getElementById('database-filter-aimag'), aimags.aimags, { value: 'ALL', label: 'Бүх аймаг' });
         populateSelect(document.getElementById('database-filter-year'), years.years, { value: 'ALL', label: 'Бүх он' });
         populateSelect(document.getElementById('database-filter-month'), [1,2,3,4,5,6,7,8,9,10,11,12], { value: 'ALL', label: 'Бүх сар' });
-        populateSelect(document.getElementById('compare-start-year'), years.years, null);
-        populateSelect(document.getElementById('compare-end-year'), years.years, null);
 
         document.getElementById('filter-start-year').value = summary.year_start;
         document.getElementById('filter-end-year').value = summary.year_end;
@@ -1417,8 +1451,6 @@ HTML_PAGE = """
         document.getElementById('filter-month').value = 'ALL';
         document.getElementById('database-filter-year').value = 'ALL';
         document.getElementById('database-filter-month').value = 'ALL';
-        document.getElementById('compare-start-year').value = summary.year_start;
-        document.getElementById('compare-end-year').value = summary.year_end;
 
         document.getElementById('filter-aimag').addEventListener('change', () => {
           selectAimag(document.getElementById('filter-aimag').value);
@@ -1476,8 +1508,6 @@ HTML_PAGE = """
 
         document.getElementById('compare-a').addEventListener('change', renderCompareChart);
         document.getElementById('compare-b').addEventListener('change', renderCompareChart);
-        document.getElementById('compare-start-year').addEventListener('change', renderCompareChart);
-        document.getElementById('compare-end-year').addEventListener('change', renderCompareChart);
 
         const defaultA = aimags.aimags.find((name) => name === 'Arhangay') || aimags.aimags[0];
         const defaultB = aimags.aimags.find((name) => name === 'Hovd') || aimags.aimags[1] || aimags.aimags[0];
@@ -1531,7 +1561,7 @@ HTML_PAGE = """
         const degraded = latestRows.reduce((sum, row) => sum + row.degraded_area_sqkm, 0);
         detail.textContent = `${state.regionName || (aimag ? aimagLabel(aimag) : 'Бүх аймаг, нийслэл')} · ${latestRows[0].period}: ${degraded.toLocaleString(undefined, {maximumFractionDigits: 2})} км², үнэлэгдсэн газрын ${(100 * degraded / valid).toFixed(2)}%.`;
       } else {
-        detail.textContent = 'Сонгосон хугацаанд хиймэл дагуулын үнэлгээ байхгүй. Үнэлгээ 2015, 2019, 2023 онд төгссөн хугацаанд бий.';
+        detail.textContent = 'Сонгосон хугацаанд хиймэл дагуулын үнэлгээ байхгүй. 2015 оны суурь, 2019 болон 2023 оны байдал бий.';
       }
       document.getElementById('atlas-status').textContent = labels.length ? '' : 'Энэ хугацаанд үнэлгээ байхгүй. Бүх оныг сонговол байгаа гурван үнэлгээг харна.';
       document.getElementById('atlas-show-all-years').classList.toggle('hidden', labels.length > 0);
@@ -1782,40 +1812,37 @@ HTML_PAGE = """
       const request = ++compareRequest;
       const a = document.getElementById('compare-a').value;
       const b = document.getElementById('compare-b').value;
-      const start = Number(document.getElementById('compare-start-year').value || 2002);
-      const end = Number(document.getElementById('compare-end-year').value || 2022);
       if (!a || !b) {
         if (compareChart) { compareChart.destroy(); compareChart = null; }
         document.getElementById('compare-status').textContent = 'Хоёр аймаг сонгоно уу.';
         return;
       }
 
-      let seriesA, seriesB;
+      let result;
       try {
-        [seriesA, seriesB] = await Promise.all([
-          fetchJson(`/api/satellite-land?aimag=${encodeURIComponent(a)}&start_year=${start}&end_year=${end}`),
-          fetchJson(`/api/satellite-land?aimag=${encodeURIComponent(b)}&start_year=${start}&end_year=${end}`)
-        ]);
+        result = await fetchJson(`/api/qgis-land-comparison?aimags=${encodeURIComponent(`${a},${b}`)}`);
       } catch (error) {
-        if (request === compareRequest) document.getElementById('compare-status').textContent = 'Харьцуулах мэдээллийг ачаалж чадсангүй.';
+        if (request === compareRequest) {
+          if (compareChart) { compareChart.destroy(); compareChart = null; }
+          document.getElementById('compare-status').textContent = 'Харьцуулах мэдээллийг ачаалж чадсангүй.';
+        }
         console.error('Comparison data loading failed:', error);
         return;
       }
       if (request !== compareRequest) return;
-      const labels = [...new Set([...seriesA.records, ...seriesB.records].map(row => row.year))].sort((x, y) => x - y);
-      const valsA = labels.map(year => seriesA.records.find(row => row.year === year)?.degraded_area_sqkm ?? null);
-      const valsB = labels.map(year => seriesB.records.find(row => row.year === year)?.degraded_area_sqkm ?? null);
-      document.getElementById('compare-status').textContent = labels.length ? '' : 'Сонгосон хугацаанд үнэлгээ байхгүй.';
+      const valueA = result.records.find(row => row.aimag_name === a)?.degraded_area_sqkm ?? null;
+      const valueB = result.records.find(row => row.aimag_name === b)?.degraded_area_sqkm ?? null;
+      document.getElementById('compare-status').textContent = valueA === null || valueB === null ? 'Сонгосон аймгийн үнэлгээ байхгүй.' : '';
 
       const ctx = document.getElementById('compare-chart');
       if (compareChart) compareChart.destroy();
       compareChart = new Chart(ctx, {
         type: 'bar',
         data: {
-          labels,
+          labels: ['QGIS суурь үнэлгээ'],
           datasets: [
-            { label: aimagLabel(a), data: valsA, backgroundColor: '#f59e0b', borderRadius: 4 },
-            { label: aimagLabel(b), data: valsB, backgroundColor: '#14b8a6', borderRadius: 4 }
+            { label: aimagLabel(a), data: [valueA], backgroundColor: '#f59e0b', borderRadius: 4 },
+            { label: aimagLabel(b), data: [valueB], backgroundColor: '#14b8a6', borderRadius: 4 }
           ]
         },
         options: {
@@ -1902,7 +1929,47 @@ HTML_PAGE = """
       }).join(' ')).join(' ');
     }
 
+    function focusAimagMap(map, feature) {
+      if (!feature) {
+        map.setAttribute('viewBox', '0 0 960 500');
+        return 1;
+      }
+      const polygons = feature.geometry.type === 'Polygon' ? [feature.geometry.coordinates] : feature.geometry.coordinates;
+      const points = polygons.flat(2).map(mapPoint);
+      const xs = points.map(point => point[0]);
+      const ys = points.map(point => point[1]);
+      const minX = Math.min(...xs), maxX = Math.max(...xs);
+      const minY = Math.min(...ys), maxY = Math.max(...ys);
+      const width = Math.max((maxX - minX) * 1.3, 80);
+      const height = Math.max((maxY - minY) * 1.3, 50, width * 500 / 960);
+      const viewWidth = Math.max(width, height * 960 / 500);
+      map.setAttribute('viewBox', `${(minX + maxX - viewWidth) / 2} ${(minY + maxY - height) / 2} ${viewWidth} ${height}`);
+      return viewWidth / 960;
+    }
+
+    function stopLandMap() {
+      if (landMapTimer) clearInterval(landMapTimer);
+      landMapTimer = null;
+      const button = document.getElementById('land-map-play');
+      button.textContent = '▶ Ээлжлэн үзүүлэх';
+      button.setAttribute('aria-pressed', 'false');
+    }
+
+    function updateLandMapFrame() {
+      const image = document.getElementById('land-map-image');
+      if (!image || !landMapManifest) return;
+      const year = Number(document.getElementById('land-map-year').value);
+      if (!landMapManifest.years.includes(year)) {
+        stopLandMap();
+        document.getElementById('land-map-status').textContent = 'Сонгосон үеийн зураг байхгүй.';
+        return;
+      }
+      image.setAttribute('href', `/static/land_status/${year}.png`);
+      document.getElementById('land-map-status').textContent = '';
+    }
+
     async function renderAimagMap() {
+      const request = ++aimagMapRequest;
       try {
         const params = new URLSearchParams({
           start_year: String(state.startYear),
@@ -1912,18 +1979,63 @@ HTML_PAGE = """
         if (state.month && state.month !== 'ALL') params.set('month', String(state.month));
 
         const result = await fetchJson(`/api/aimag-map?${params.toString()}`);
+        if (request !== aimagMapRequest) return;
         aimagMapFeatures = result.features || [];
         aimagMapBounds = result.bounds;
         if (!aimagMapBounds || !aimagMapFeatures.length) {
           throw new Error('No aimag boundary features were returned');
         }
 
+        if (!landMapManifest) {
+          try {
+            landMapManifestRequest ||= fetchJson('/static/land_status/manifest.json');
+            landMapManifest = await landMapManifestRequest;
+          } catch (error) {
+            landMapManifestRequest = null;
+            document.getElementById('land-map-status').textContent = 'Газрын доройтлын зураг ачаалагдсангүй.';
+            console.error('Land map manifest loading failed:', error);
+          }
+        }
+        if (request !== aimagMapRequest) return;
         document.querySelectorAll('.aimag-map').forEach(map => {
           map.replaceChildren();
+          const focused = map.id === 'atlas-aimag-map' && !state.aimags.length && state.aimag !== 'ALL'
+            ? aimagMapFeatures.find(feature => feature.name === state.aimag) : null;
+          const labelScale = focusAimagMap(map, focused);
+          if (map.id === 'atlas-aimag-map' && landMapManifest) {
+            const selectedNames = state.aimags.length ? state.aimags : (state.aimag === 'ALL' ? [] : [state.aimag]);
+            const clip = document.createElementNS('http://www.w3.org/2000/svg', 'clipPath');
+            clip.setAttribute('id', 'land-map-clip');
+            aimagMapFeatures.filter(feature => !selectedNames.length || selectedNames.includes(feature.name)).forEach(feature => {
+              const boundary = document.createElementNS('http://www.w3.org/2000/svg', 'path');
+              boundary.setAttribute('d', geometryPath(feature.geometry));
+              boundary.setAttribute('clip-rule', 'evenodd');
+              clip.appendChild(boundary);
+            });
+            map.appendChild(clip);
+            const [west, south, east, north] = landMapManifest.bounds;
+            const [x, y] = mapPoint([west, north]);
+            const [right, bottom] = mapPoint([east, south]);
+            const image = document.createElementNS('http://www.w3.org/2000/svg', 'image');
+            image.id = 'land-map-image';
+            image.setAttribute('x', x);
+            image.setAttribute('y', y);
+            image.setAttribute('width', right - x);
+            image.setAttribute('height', bottom - y);
+            image.setAttribute('preserveAspectRatio', 'none');
+            image.setAttribute('clip-path', 'url(#land-map-clip)');
+            image.setAttribute('pointer-events', 'none');
+            image.addEventListener('error', () => {
+              stopLandMap();
+              document.getElementById('land-map-status').textContent = 'Газрын доройтлын зураг ачаалагдсангүй.';
+            });
+            map.appendChild(image);
+            updateLandMapFrame();
+          }
           aimagMapFeatures.forEach(feature => {
             const path = document.createElementNS('http://www.w3.org/2000/svg', 'path');
             path.setAttribute('d', geometryPath(feature.geometry));
-            path.setAttribute('fill', '#6b7280');
+            path.setAttribute('fill', map.id === 'atlas-aimag-map' && landMapManifest ? 'transparent' : '#6b7280');
             path.setAttribute('fill-rule', 'evenodd');
             const selected = state.aimag === feature.name || state.aimags.includes(feature.name);
             path.setAttribute('class', `aimag-map-path${selected ? ' selected' : ''}`);
@@ -1942,6 +2054,8 @@ HTML_PAGE = """
             label.setAttribute('x', labelX.toFixed(1));
             label.setAttribute('y', labelY.toFixed(1));
             label.setAttribute('class', 'aimag-map-label');
+            label.style.fontSize = `${11 * labelScale}px`;
+            label.style.strokeWidth = `${2.5 * labelScale}px`;
             label.textContent = aimagLabel(feature.name);
             map.appendChild(label);
           });
@@ -1950,6 +2064,7 @@ HTML_PAGE = """
         document.getElementById('atlas-map-selected').textContent = selectedLabel;
         document.getElementById('database-map-selected').textContent = selectedLabel;
       } catch (error) {
+        if (request !== aimagMapRequest) return;
         console.error('Aimag map loading failed:', error);
         document.querySelectorAll('.aimag-map').forEach(map => {
           map.replaceChildren();

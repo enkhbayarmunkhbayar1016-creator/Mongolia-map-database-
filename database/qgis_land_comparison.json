@@ -1,0 +1,119 @@
+{
+  "source": "QGIS project database.qgz, Trends.Earth SDG 15.3.1 baseline",
+  "productivity_period": "2001–2012",
+  "land_cover_and_soil_carbon_period": "2001–2022",
+  "boundaries": "geoBoundaries MNG ADM1, OpenStreetMap and Wambacher, 2017, ODbL 1.0",
+  "method": "SDG band 1: -1 degraded, 0 stable, 1 improved; pixel-center rasterization; WGS84 geodesic pixel areas; no-data excluded.",
+  "records": [
+    {
+      "aimag_name": "Uvs",
+      "valid_area_sqkm": 63766.25,
+      "degraded_area_sqkm": 2742.24
+    },
+    {
+      "aimag_name": "Hovd",
+      "valid_area_sqkm": 73699.34,
+      "degraded_area_sqkm": 3226.22
+    },
+    {
+      "aimag_name": "Dzavhan",
+      "valid_area_sqkm": 81440.99,
+      "degraded_area_sqkm": 3029.35
+    },
+    {
+      "aimag_name": "Bulgan",
+      "valid_area_sqkm": 48303.34,
+      "degraded_area_sqkm": 3451.38
+    },
+    {
+      "aimag_name": "Dornogovi",
+      "valid_area_sqkm": 110039.05,
+      "degraded_area_sqkm": 1071.49
+    },
+    {
+      "aimag_name": "Ulaanbaatar",
+      "valid_area_sqkm": 4755.67,
+      "degraded_area_sqkm": 802.53
+    },
+    {
+      "aimag_name": "Govĭ-Sümber",
+      "valid_area_sqkm": 5315.33,
+      "degraded_area_sqkm": 190.58
+    },
+    {
+      "aimag_name": "Sühbaatar",
+      "valid_area_sqkm": 81915.53,
+      "degraded_area_sqkm": 1804.53
+    },
+    {
+      "aimag_name": "Govi-Altay",
+      "valid_area_sqkm": 140259.7,
+      "degraded_area_sqkm": 6040.51
+    },
+    {
+      "aimag_name": "Orhon",
+      "valid_area_sqkm": 726.39,
+      "degraded_area_sqkm": 63.04
+    },
+    {
+      "aimag_name": "Arhangay",
+      "valid_area_sqkm": 54778.88,
+      "degraded_area_sqkm": 909.8
+    },
+    {
+      "aimag_name": "Bayanhongor",
+      "valid_area_sqkm": 116418.07,
+      "degraded_area_sqkm": 2351.26
+    },
+    {
+      "aimag_name": "Dundgovi",
+      "valid_area_sqkm": 73377.04,
+      "degraded_area_sqkm": 2758.71
+    },
+    {
+      "aimag_name": "Ömnögovi",
+      "valid_area_sqkm": 164129.23,
+      "degraded_area_sqkm": 1432.12
+    },
+    {
+      "aimag_name": "Övörhangay",
+      "valid_area_sqkm": 62980.14,
+      "degraded_area_sqkm": 1409.96
+    },
+    {
+      "aimag_name": "Töv",
+      "valid_area_sqkm": 72878.63,
+      "degraded_area_sqkm": 3655.25
+    },
+    {
+      "aimag_name": "Dornod",
+      "valid_area_sqkm": 123698.89,
+      "degraded_area_sqkm": 2405.14
+    },
+    {
+      "aimag_name": "Selenge",
+      "valid_area_sqkm": 41844.95,
+      "degraded_area_sqkm": 5740.06
+    },
+    {
+      "aimag_name": "Hövsgöl",
+      "valid_area_sqkm": 98614.84,
+      "degraded_area_sqkm": 15102.48
+    },
+    {
+      "aimag_name": "Bayan-Ölgiy",
+      "valid_area_sqkm": 44600.14,
+      "degraded_area_sqkm": 3621.99
+    },
+    {
+      "aimag_name": "Darhan-Uul",
+      "valid_area_sqkm": 3793.36,
+      "degraded_area_sqkm": 196.22
+    },
+    {
+      "aimag_name": "Hentiy",
+      "valid_area_sqkm": 81267.93,
+      "degraded_area_sqkm": 4929.16
+    }
+  ]
+}

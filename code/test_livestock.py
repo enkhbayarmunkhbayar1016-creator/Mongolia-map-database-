@@ -1,6 +1,6 @@
 import unittest
 
-from code.app import AREA_CLIMATE_CODES, api_summary, get_aimag_map, get_desert_data, get_environment, get_land_degradation, get_livestock, get_province_desertification, get_satellite_land, get_series
+from code.app import AREA_CLIMATE_CODES, api_summary, get_aimag_map, get_desert_data, get_environment, get_land_degradation, get_livestock, get_province_desertification, get_qgis_land_comparison, get_satellite_land, get_series
 
 
 class LivestockTests(unittest.TestCase):
@@ -66,16 +66,16 @@ class LivestockTests(unittest.TestCase):
             rounding_error = 0.005 + 100 * 0.01 / (row["valid_area_sqkm"] - 0.005)
             self.assertAlmostEqual(row["degraded_percent"], 100 * row["degraded_area_sqkm"] / row["valid_area_sqkm"], delta=rounding_error)
 
-    def test_corrected_satellite_snapshot_values(self):
-        rows = get_satellite_land(aimag="Ulaanbaatar")["records"]
+    def test_satellite_status_includes_baseline_degradation(self):
+        rows = get_satellite_land(aimag="Dornogovi")["records"]
         self.assertEqual([(row["year"], row["degraded_area_sqkm"]) for row in rows], [
-            (2015, 557.15), (2019, 338.69), (2023, 274.26),
+            (2015, 16256.83), (2019, 14274.8), (2023, 25681.64),
         ])
 
     def test_home_summary_uses_latest_satellite_area(self):
         summary = api_summary()
         rows = get_satellite_land(year=2023)["records"]
-        self.assertEqual(summary["latest_land_period"], "2008–2023")
+        self.assertEqual(summary["latest_land_period"], "2000–2015 суурьтай, 2023")
         self.assertEqual(summary["land_period_count"], 3)
         self.assertAlmostEqual(summary["latest_land_area_sqkm"], sum(row["degraded_area_sqkm"] for row in rows))
 
@@ -88,6 +88,14 @@ class LivestockTests(unittest.TestCase):
         self.assertEqual(len(combined), 4)
         self.assertEqual(get_satellite_land(aimag="Hovd", year=2020)["records"], [])
         self.assertEqual(get_satellite_land(aimag="not-a-region")["records"], [])
+
+    def test_qgis_comparison_uses_project_baseline_for_each_aimag(self):
+        response = get_qgis_land_comparison(aimags="Bayanhongor,Hovd")
+        self.assertEqual(response["unit"], "km²")
+        values = {row["aimag_name"]: row["degraded_area_sqkm"] for row in response["records"]}
+        self.assertEqual(values, {"Bayanhongor": 2351.26, "Hovd": 3226.22})
+        self.assertEqual(len(get_qgis_land_comparison()["records"]), 22)
+        self.assertEqual(get_qgis_land_comparison(aimags="not-a-region")["records"], [])
 
     def test_environment_uses_station_and_official_national_categories(self):
         result = get_environment(aimag="Hovd", year=2020)

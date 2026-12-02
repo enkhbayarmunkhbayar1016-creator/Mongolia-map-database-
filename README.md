@@ -20,20 +20,65 @@ OpenStreetMap and Wambacher, 2017, under the
 [ODbL 1.0](https://opendatacommons.org/licenses/odbl/1-0/). These boundaries are
 not the same dataset as the existing map's GeoPackage; border estimates may differ.
 
-The three observations are indicator bands 1, 5 and 10: 2000–2015,
-2004–2019 and 2008–2023. The displayed year is each period's end; these
-overlapping periods are not annual or monthly measurements. The publisher's
+The three observations use band 1 for the 2000–2015 baseline, and the
+publisher's status bands 9 and 14 for 2019 and 2023 relative to that baseline.
+The later values include persistent, recent, and baseline degradation
+(status codes 1, 2 and 3), not just newly degraded land. The former use of
+bands 5 and 10 counted degradation detected during the reporting periods
+without retaining baseline degradation, so it was misleading as a comparison
+of degraded land status. These estimates are not annual or monthly measurements
+or official desertification areas; an apparent improvement is not proof of
+ecological restoration. The publisher's
 version 1.2 corrects the soil organic carbon degradation calculation in version
 1.1. When a filter contains none of the three periods, the atlas offers a
 button to reset the shared year and range filters to all available years; it
-does not manufacture values for the selected year. Pixels with value
-−1 are degraded; 0 and 1 are valid non-degraded pixels; no-data pixels are
-excluded. Pixels are assigned by center to an administrative polygon and
+does not manufacture values for the selected year. In the baseline band, −1
+is degraded and 0 and 1 are valid non-degraded; status codes 1–7 are valid.
+No-data pixels are excluded. Pixels are assigned by center to an administrative polygon and
 weighted by WGS84 geodesic pixel area. Percentages use only valid pixels.
 National and region totals sum those province estimates; they are not official
 national statistics. The independent NSO affected-land series remains
 available in its own chart and cannot be compared directly to this indicator.
 Livestock counts are not evidence of causation.
+
+The atlas map can cycle through the same three satellite raster bands. Orange
+marks the degraded classes; green marks all other valid classes; transparent
+pixels are unavailable or outside the selected area. The 2015 baseline and
+2019/2023 baseline-relative statuses have different class definitions, and
+the animation does not establish annual change, causation, restoration, or a
+real-time desertification measurement. Frames are nearest-neighbour
+downsampled to 3000 pixels wide for display, so use the full-resolution raster
+and geodesic aggregation above, not the images, to calculate area. The raster
+is masked to geoBoundaries; interactive boundaries use the existing GeoPackage
+and may differ slightly.
+
+After downloading the raster and boundaries using the commands below, recreate
+the display frames with:
+
+```sh
+/usr/bin/python3 code/build_land_map_frames.py mongolia-trends.tif mng-adm1.geojson static/land_status
+```
+
+The comparison page instead uses the SDG 15.3.1 baseline in the supplied
+`database.qgz` QGIS project, aggregated to the same geoBoundaries provinces.
+It is a single mixed-period estimate: the productivity input covers 2001–2012,
+while land cover and soil organic carbon cover 2001–2022, as stated in the
+project's Trends.Earth band metadata. Although the output band is labelled
+2001–2012, it is not an annual result or a consistently timed assessment.
+The chart exposes that limitation and must not be interpreted as official
+desertification or compared directly to the other satellite series.
+The project report gives 66,934.04 km² nationally; the provincial pixel-center
+sum is 66,934.02 km², with small differences from boundaries and rounding.
+
+To reproduce it using the referenced local Trends.Earth VRT, its band-key JSON,
+and the geoBoundaries file downloaded below:
+
+```sh
+/usr/bin/python3 code/build_qgis_comparison.py \
+  /path/to/sdg-15-3-1-summary_mongolia-all-regions.vrt \
+  /path/to/sdg-15-3-1-summary_mongolia-all-regions_band_key.json \
+  mng-adm1.geojson database/qgis_land_comparison.json
+```
 
 Additional environmental context uses these NSO snapshots:
 
@@ -112,7 +157,7 @@ To reproduce the snapshot with GDAL, its Python bindings, NumPy and pyproj:
 ```sh
 curl -L -o mng-adm1.geojson 'https://www.geoboundaries.org/data/snapshots/1c423398df24ddf6e730b116567d2181c9782778d0459c3f3b76ca2f9f12b6bc/gbOpen/MNG/ADM1/geoBoundaries-MNG-ADM1.geojson'
 GDAL_DISABLE_READDIR_ON_OPEN=EMPTY_DIR CPL_VSIL_CURL_ALLOWED_EXTENSIONS=.tif \
-  gdal_translate -projwin 87.6 52.3 120.1 41.4 -b 1 -b 5 -b 10 \
+  gdal_translate -projwin 87.6 52.3 120.1 41.4 -b 1 -b 9 -b 14 \
   -co COMPRESS=DEFLATE -co TILED=YES \
   '/vsicurl/https://storage.googleapis.com/trendsearth-public/unccd_reporting/2016-2023/TrendsEarth_SDG15.3.1_2000-2023_Trends.Earth.tif' mongolia-trends.tif
 /usr/bin/python3 code/build_satellite_land.py mongolia-trends.tif mng-adm1.geojson database/trends_earth_land_degradation.json
