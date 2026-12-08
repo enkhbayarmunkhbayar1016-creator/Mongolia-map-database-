@@ -623,10 +623,25 @@ HTML_PAGE = """
     .tab-content { display: none; }
     .tab-content.active { display: block; }
     .nav-btn.active {
+      background: #DCE878;
+      color: #141712;
+      box-shadow: none;
+      font-weight: 600;
+    }
+    .side-btn.active {
       background: rgba(38, 31, 27, 0.95);
       color: #f7d38d;
       box-shadow: inset 0 0 0 1px rgba(191, 131, 70, 0.2);
     }
+      color: #141712;
+      box-shadow: none;
+      font-weight: 600;
+    }
+    .omnogovi-jump {
+      border: 1px solid rgba(191, 131, 70, 0.25);
+      background: rgba(38, 31, 27, 0.6);
+    }
+    [id^="omnogovi-"][id$="-title"] { scroll-margin-top: 7rem; }
     .map-aimag {
       transition: all 0.2s ease;
       cursor: pointer;
@@ -663,12 +678,13 @@ HTML_PAGE = """
         <button data-tab="atlas" class="nav-btn px-4 py-2 rounded-lg text-sm font-medium transition-all text-desert-300 hover:text-desert-100 hover:bg-desert-card/50"> <i class="fa-solid fa-map-location-dot mr-2 text-xs"></i>Атлас</button>
         <button data-tab="compare" class="nav-btn px-4 py-2 rounded-lg text-sm font-medium transition-all text-desert-300 hover:text-desert-100 hover:bg-desert-card/50"> <i class="fa-solid fa-code-compare mr-2 text-xs"></i>Харьцуулах</button>
         <button data-tab="database" class="nav-btn px-4 py-2 rounded-lg text-sm font-medium transition-all text-desert-300 hover:text-desert-100 hover:bg-desert-card/50"> <i class="fa-solid fa-database mr-2 text-xs"></i>Мэдээллийн сан</button>
+        <button data-tab="omnogovi" class="nav-btn px-4 py-2 rounded-lg text-sm font-medium transition-all text-desert-300 hover:text-desert-100 hover:bg-desert-card/50"> <i class="fa-solid fa-layer-group mr-2 text-xs"></i>Өмнөговь</button>
         <button data-tab="methodology" class="nav-btn px-4 py-2 rounded-lg text-sm font-medium transition-all text-desert-300 hover:text-desert-100 hover:bg-desert-card/50"> <i class="fa-solid fa-book-bookmark mr-2 text-xs"></i>Арга зүй</button>
       </nav>
 
       <div class="flex items-center space-x-3">
         <div class="hidden sm:flex items-center bg-desert-card px-3 py-1.5 rounded-lg border border-desert-border text-xs text-desert-300">
-          <span class="w-2 h-2 rounded-full bg-emerald-500 mr-2 animate-pulse"></span>
+          <span class="w-2 h-2 rounded-full bg-emerald-500 mr-2"></span>
           МАЛЫН ТООЛЛОГО 2002–2025
         </div>
         <button id="mobile-menu-btn" class="md:hidden text-desert-200 hover:text-white p-2 text-lg">
@@ -682,57 +698,69 @@ HTML_PAGE = """
       <button data-tab="atlas" class="nav-btn text-left px-4 py-2 rounded-lg text-sm text-desert-100 hover:bg-desert-card">Атлас үзэх</button>
       <button data-tab="compare" class="nav-btn text-left px-4 py-2 rounded-lg text-sm text-desert-100 hover:bg-desert-card">Харьцуулах</button>
       <button data-tab="database" class="nav-btn text-left px-4 py-2 rounded-lg text-sm text-desert-100 hover:bg-desert-card">Мэдээллийн сан</button>
+      <button data-tab="omnogovi" class="nav-btn text-left px-4 py-2 rounded-lg text-sm text-desert-100 hover:bg-desert-card">Өмнөговь</button>
       <button data-tab="methodology" class="nav-btn text-left px-4 py-2 rounded-lg text-sm text-desert-100 hover:bg-desert-card">Арга зүй</button>
     </div>
   </header>
 
-  <main class="flex-grow max-w-7xl w-full mx-auto px-4 lg:px-8 py-6">
+  <div class="flex-grow w-full max-w-7xl mx-auto px-4 lg:px-8 py-6 lg:grid lg:grid-cols-[200px_minmax(0,1fr)] lg:gap-8">
+    <aside class="hidden lg:block">
+      <div class="sticky top-24 space-y-1 rounded-2xl border border-desert-border bg-desert-panel p-4">
+        <p class="mb-3 text-[10px] font-semibold uppercase tracking-[0.2em] text-desert-400">Шүүлтүүр</p>
+        <button data-tab="home" class="side-btn active w-full text-left px-3 py-2 rounded-lg text-sm text-desert-300 hover:text-desert-100 hover:bg-desert-card/50">Бүгд</button>
+        <button data-tab="atlas" class="side-btn w-full text-left px-3 py-2 rounded-lg text-sm text-desert-300 hover:text-desert-100 hover:bg-desert-card/50">Атлас</button>
+        <button data-tab="compare" class="side-btn w-full text-left px-3 py-2 rounded-lg text-sm text-desert-300 hover:text-desert-100 hover:bg-desert-card/50">Харьцуулах</button>
+        <button data-tab="database" class="side-btn w-full text-left px-3 py-2 rounded-lg text-sm text-desert-300 hover:text-desert-100 hover:bg-desert-card/50">Мэдээллийн сан</button>
+        <button data-tab="omnogovi" class="side-btn w-full text-left px-3 py-2 rounded-lg text-sm text-desert-300 hover:text-desert-100 hover:bg-desert-card/50">Өмнөговь</button>
+        <button data-tab="methodology" class="side-btn w-full text-left px-3 py-2 rounded-lg text-sm text-desert-300 hover:text-desert-100 hover:bg-desert-card/50">Арга зүй</button>
+      </div>
+    </aside>
+
+    <main class="min-w-0 w-full">
     <section id="home" class="tab-content active space-y-10">
-      <div class="relative rounded-3xl overflow-hidden border border-desert-border bg-gradient-to-r from-desert-950 via-desert-panel to-desert-card p-8 md:p-12">
+      <div class="relative rounded-3xl overflow-hidden border border-accent-amber/20 bg-gradient-to-br from-desert-950 via-desert-panel to-desert-card p-8 md:p-14 shadow-[0_30px_80px_-30px_rgba(217,119,6,0.35)]">
         <div class="absolute inset-0 opacity-10 bg-[radial-gradient(#d97706_1px,transparent_1px)] [background-size:16px_16px]"></div>
-        <div class="relative z-10 max-w-2xl space-y-4">
-          <span class="inline-flex items-center px-3 py-1 rounded-full text-xs font-semibold bg-desert-500/20 text-accent-gold border border-desert-500/30">
-            <i class="fa-solid fa-earth-asia mr-1.5"></i> Орон зайн ГИС Атлас
+        <div class="absolute -top-24 -right-20 h-72 w-72 rounded-full bg-accent-amber/15 blur-3xl"></div>
+        <div class="relative z-10 max-w-2xl space-y-6">
+          <span class="inline-flex items-center gap-2 px-3 py-1 rounded-full text-xs font-semibold tracking-wide bg-desert-500/20 text-accent-gold border border-desert-500/30">
+            <i class="fa-solid fa-earth-asia"></i> Орон зайн ГИС Атлас
           </span>
-          <h1 class="text-3xl md:text-5xl font-extrabold text-desert-100 tracking-tight leading-tight">
-            Өөрчлөгдөж буй газар нутаг.<br>
-            <span class="text-transparent bg-clip-text bg-gradient-to-r from-accent-gold via-desert-400 to-accent-amber">Урт хугацааны чиг хандлага.</span>
+          <h1 class="text-4xl md:text-6xl font-black text-desert-100 tracking-tight leading-[1.05]">
+            Өөрчлөгдөж буй<br>
+            <span class="text-transparent bg-clip-text bg-gradient-to-r from-accent-gold via-accent-amber to-desert-400">газар нутаг.</span>
           </h1>
-          <p class="text-desert-300 text-sm md:text-base leading-relaxed">
-            Газрын доройтлын үнэлгээ болон байгаль орчны мэдээллийг үзнэ үү.
+          <div class="h-1 w-16 rounded-full bg-gradient-to-r from-accent-amber to-transparent"></div>
+          <p class="text-desert-200/90 text-base md:text-lg leading-relaxed max-w-xl">
+            Урт хугацааны чиг хандлага: газрын доройтлын үнэлгээ болон байгаль орчны мэдээллийг нэг дороос үзнэ үү.
           </p>
-          <div class="flex flex-wrap gap-4 pt-2">
-            <button data-tab="atlas" class="tab-btn px-6 py-3 rounded-xl bg-gradient-to-r from-desert-500 to-accent-amber text-desert-950 font-semibold text-sm hover:brightness-110 transition shadow-lg glow-amber flex items-center">
-              Атлас үзэх <i class="fa-solid fa-arrow-right-long ml-2"></i>
-            </button>
-            <button data-tab="database" class="tab-btn px-6 py-3 rounded-xl bg-desert-card border border-desert-border text-desert-200 font-medium text-sm hover:bg-desert-border transition flex items-center">
-              Мэдээллийн сан <i class="fa-solid fa-table-list ml-2 text-desert-400"></i>
-            </button>
-          </div>
         </div>
-        <div class="mt-8 md:mt-0 md:absolute md:right-8 md:bottom-8 grid grid-cols-3 gap-4 text-center">
-          <div class="bg-desert-950/80 p-4 rounded-2xl border border-desert-border/60">
-            <div id="home-aimags" class="text-2xl font-bold text-accent-gold">22</div>
-            <div class="text-xs text-desert-400">Аймаг, нийслэл</div>
+        <div class="relative z-10 mt-10 grid grid-cols-1 sm:grid-cols-3 gap-4 text-center max-w-3xl">
+          <div class="rounded-2xl border border-desert-border/60 bg-desert-950/70 backdrop-blur p-5 shadow-lg">
+            <div id="home-aimags" class="text-3xl font-extrabold text-accent-gold">22</div>
+            <div class="mt-1 text-xs text-desert-400">Аймаг, нийслэл</div>
           </div>
-          <div class="bg-desert-950/80 p-4 rounded-2xl border border-desert-border/60">
-            <div id="home-records" class="text-2xl font-bold text-accent-gold">—</div>
-            <div id="home-land-label" class="text-xs text-desert-400">Доройтсон талбай (км²)</div>
+          <div class="rounded-2xl border border-desert-border/60 bg-desert-950/70 backdrop-blur p-5 shadow-lg">
+            <div id="home-records" class="text-3xl font-extrabold text-accent-gold">—</div>
+            <div id="home-land-label" class="mt-1 text-xs text-desert-400">Доройтсон талбай (км²)</div>
           </div>
-          <div class="bg-desert-950/80 p-4 rounded-2xl border border-desert-border/60">
-            <div id="home-years" class="text-2xl font-bold text-accent-gold">—</div>
-            <div class="text-xs text-desert-400">Үнэлгээний хугацаа</div>
+          <div class="rounded-2xl border border-desert-border/60 bg-desert-950/70 backdrop-blur p-5 shadow-lg">
+            <div id="home-years" class="text-3xl font-extrabold text-accent-gold">—</div>
+            <div class="mt-1 text-xs text-desert-400">Үнэлгээний хугацаа</div>
           </div>
         </div>
       </div>
 
       <div>
-        <div class="flex items-center justify-between mb-4">
-          <h2 class="text-xl font-bold text-desert-100 flex items-center"><i class="fa-solid fa-layer-group text-accent-gold mr-2.5"></i> Бүсчилсэн Шинжилгээ</h2>
+        <div class="flex flex-wrap items-end justify-between gap-2 mb-6 pb-3 border-b border-desert-border/60">
+          <div>
+            <p class="text-[10px] font-bold uppercase tracking-[0.2em] text-accent-amber mb-1">Бүс нутаг</p>
+            <h2 class="text-2xl font-extrabold text-desert-100 flex items-center"><i class="fa-solid fa-layer-group text-accent-gold mr-3 text-xl"></i> Бүсчилсэн шинжилгээ</h2>
+          </div>
           <span class="text-xs text-desert-400">Бүс нутгийн ангилал</span>
         </div>
         <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
-          <div class="bg-desert-panel rounded-2xl p-6 border border-desert-border hover:border-desert-500/50 transition group">
+          <div class="relative overflow-hidden bg-desert-panel rounded-2xl p-6 border border-desert-border hover:-translate-y-1 hover:border-accent-amber/50 hover:shadow-[0_20px_50px_-25px_rgba(217,119,6,0.5)] transition duration-300 group">
+            <div class="absolute inset-x-0 top-0 h-0.5 bg-gradient-to-r from-accent-amber to-transparent opacity-70"></div>
             <div class="flex items-center justify-between mb-3">
               <span class="text-xs font-bold text-accent-amber uppercase tracking-wider">Өмнөд Бүс</span>
               <i class="fa-solid fa-sun text-desert-500 group-hover:scale-110 transition"></i>
@@ -744,7 +772,8 @@ HTML_PAGE = """
             </button>
           </div>
 
-          <div class="bg-desert-panel rounded-2xl p-6 border border-desert-border hover:border-desert-500/50 transition group">
+          <div class="relative overflow-hidden bg-desert-panel rounded-2xl p-6 border border-desert-border hover:-translate-y-1 hover:border-accent-amber/50 hover:shadow-[0_20px_50px_-25px_rgba(217,119,6,0.5)] transition duration-300 group">
+            <div class="absolute inset-x-0 top-0 h-0.5 bg-gradient-to-r from-accent-amber to-transparent opacity-70"></div>
             <div class="flex items-center justify-between mb-3">
               <span class="text-xs font-bold text-accent-amber uppercase tracking-wider">Баруун Бүс</span>
               <i class="fa-solid fa-mountain text-desert-500 group-hover:scale-110 transition"></i>
@@ -756,7 +785,8 @@ HTML_PAGE = """
             </button>
           </div>
 
-          <div class="bg-desert-panel rounded-2xl p-6 border border-desert-border hover:border-desert-500/50 transition group">
+          <div class="relative overflow-hidden bg-desert-panel rounded-2xl p-6 border border-desert-border hover:-translate-y-1 hover:border-accent-amber/50 hover:shadow-[0_20px_50px_-25px_rgba(217,119,6,0.5)] transition duration-300 group">
+            <div class="absolute inset-x-0 top-0 h-0.5 bg-gradient-to-r from-accent-amber to-transparent opacity-70"></div>
             <div class="flex items-center justify-between mb-3">
               <span class="text-xs font-bold text-accent-amber uppercase tracking-wider">Зүүн Бүс</span>
               <i class="fa-solid fa-wind text-desert-500 group-hover:scale-110 transition"></i>
@@ -975,6 +1005,27 @@ HTML_PAGE = """
 
     <section id="database" class="tab-content space-y-6">
       <div class="rounded-2xl border border-desert-border bg-desert-panel p-5">
+        <div class="flex flex-wrap items-center justify-between gap-3 mb-4">
+          <div>
+            <h2 class="text-base font-bold text-desert-100"><i class="fa-solid fa-plug text-accent-gold mr-2"></i> REST эндпойнтууд</h2>
+            <p class="text-xs text-desert-300 mt-1">Энэ апп үйлчилдэг API-ийн жагсаалт. Дарвал шинэ цонхонд нээгдэнэ.</p>
+          </div>
+        </div>
+        <div class="grid grid-cols-1 gap-3 md:grid-cols-2 xl:grid-cols-3 text-xs">
+          <a href="/api/summary" target="_blank" rel="noopener" class="rounded-xl border border-desert-border bg-desert-card p-4 hover:border-accent-amber/50 transition"><span class="inline-block rounded bg-desert-950 px-2 py-0.5 font-mono text-[10px] text-desert-300">GET</span> <span class="font-mono text-desert-100">/api/summary</span><p class="mt-2 text-desert-400">Улсын хэмжээний цөлжилт, газрын доройтлын нэгтгэл.</p></a>
+          <a href="/api/aimags" target="_blank" rel="noopener" class="rounded-xl border border-desert-border bg-desert-card p-4 hover:border-accent-amber/50 transition"><span class="inline-block rounded bg-desert-950 px-2 py-0.5 font-mono text-[10px] text-desert-300">GET</span> <span class="font-mono text-desert-100">/api/aimags</span><p class="mt-2 text-desert-400">Аймгийн жагсаалт.</p></a>
+          <a href="/api/province-desertification" target="_blank" rel="noopener" class="rounded-xl border border-desert-border bg-desert-card p-4 hover:border-accent-amber/50 transition"><span class="inline-block rounded bg-desert-950 px-2 py-0.5 font-mono text-[10px] text-desert-300">GET</span> <span class="font-mono text-desert-100">/api/province-desertification</span><p class="mt-2 text-desert-400">Аймаг тус бүрийн цөлжилтийн зэрэглэл.</p></a>
+          <a href="/api/satellite-land" target="_blank" rel="noopener" class="rounded-xl border border-desert-border bg-desert-card p-4 hover:border-accent-amber/50 transition"><span class="inline-block rounded bg-desert-950 px-2 py-0.5 font-mono text-[10px] text-desert-300">GET</span> <span class="font-mono text-desert-100">/api/satellite-land</span><p class="mt-2 text-desert-400">Trends.Earth хиймэл дагуулын 2000–2015 оны үзүүлэлт.</p></a>
+          <a href="/api/qgis-land-comparison" target="_blank" rel="noopener" class="rounded-xl border border-desert-border bg-desert-card p-4 hover:border-accent-amber/50 transition"><span class="inline-block rounded bg-desert-950 px-2 py-0.5 font-mono text-[10px] text-desert-300">GET</span> <span class="font-mono text-desert-100">/api/qgis-land-comparison</span><p class="mt-2 text-desert-400">QGIS-ээр тооцсон аймгуудын талбайн харьцуулалт.</p></a>
+          <a href="/api/geopackage" target="_blank" rel="noopener" class="rounded-xl border border-desert-border bg-desert-card p-4 hover:border-accent-amber/50 transition"><span class="inline-block rounded bg-desert-950 px-2 py-0.5 font-mono text-[10px] text-desert-300">GET</span> <span class="font-mono text-desert-100">/api/geopackage</span><p class="mt-2 text-desert-400">GeoPackage давхаргуудын мета мэдээлэл.</p></a>
+          <a href="/api/omnogovi/status" target="_blank" rel="noopener" class="rounded-xl border border-desert-border bg-desert-card p-4 hover:border-accent-amber/50 transition"><span class="inline-block rounded bg-desert-950 px-2 py-0.5 font-mono text-[10px] text-desert-300">GET</span> <span class="font-mono text-desert-100">/api/omnogovi/status</span><p class="mt-2 text-desert-400">Өмнөговийн оролтын файлуудын бэлэн байдал.</p></a>
+          <div class="rounded-xl border border-desert-border bg-desert-card p-4"><span class="inline-block rounded bg-accent-amber px-2 py-0.5 font-mono text-[10px] text-desert-950">POST</span> <span class="font-mono text-desert-100">/api/omnogovi/run</span><p class="mt-2 text-desert-400">WLC тохиромжтой байдлыг шалгуур бүрээр тооцоолно. Өмнөговь хуудасны «Шинжилгээ ажиллуулах» товчоор дуудна.</p></div>
+          <a href="/api/omnogovi/database-suitability" target="_blank" rel="noopener" class="rounded-xl border border-desert-border bg-desert-card p-4 hover:border-accent-amber/50 transition"><span class="inline-block rounded bg-desert-950 px-2 py-0.5 font-mono text-[10px] text-desert-300">GET</span> <span class="font-mono text-desert-100">/api/omnogovi/database-suitability</span><p class="mt-2 text-desert-400">Аймаг тус бүрийн доройтол, галын дохио, уул уурхайн шалгуур.</p></a>
+          <a href="/api/omnogovi/gdd" target="_blank" rel="noopener" class="rounded-xl border border-desert-border bg-desert-card p-4 hover:border-accent-amber/50 transition"><span class="inline-block rounded bg-desert-950 px-2 py-0.5 font-mono text-[10px] text-desert-300">GET</span> <span class="font-mono text-desert-100">/api/omnogovi/gdd</span><p class="mt-2 text-desert-400">Өсөлтийн улирлын дулааны нийлбэр (GDD). Огноо шаардана.</p></a>
+        </div>
+      </div>
+
+      <div class="rounded-2xl border border-desert-border bg-desert-panel p-5">
         <div class="flex flex-wrap items-center justify-between gap-3 mb-3">
           <div>
             <h2 class="text-base font-bold text-desert-100"><i class="fa-solid fa-map text-accent-gold mr-2"></i> Монгол Улсын Аймгуудын Зураг</h2>
@@ -1187,6 +1238,95 @@ HTML_PAGE = """
       </p>
     </section>
 
+    <section id="omnogovi" class="tab-content space-y-6">
+      <div class="bg-desert-panel rounded-2xl border border-desert-border p-6 md:p-8 space-y-2">
+        <h2 class="text-xl font-bold text-desert-100 flex items-center"><i class="fa-solid fa-layer-group text-accent-gold mr-2.5"></i> Өмнөговь аймгийн үнэлгээ</h2>
+        <p class="text-sm text-desert-300">Цөлжилт, гал, уул уурхайн шалгуураар бодсон тохиромжтой байдал, дулааны нийлбэр (GDD)</p>
+        <nav class="mt-4 flex flex-wrap gap-2 text-xs text-desert-200" aria-label="Өмнөговийн хэсгүүд">
+          <a href="#omnogovi-status-title" class="omnogovi-jump rounded-full px-4 py-2 hover:text-accent-gold">Статус ↓</a>
+          <a href="#omnogovi-run-title" class="omnogovi-jump rounded-full px-4 py-2 hover:text-accent-gold">Тохиромжтой байдал ↓</a>
+          <a href="#omnogovi-db-title" class="omnogovi-jump rounded-full px-4 py-2 hover:text-accent-gold">Мэдээллийн сан ↓</a>
+          <a href="#omnogovi-gdd-title" class="omnogovi-jump rounded-full px-4 py-2 hover:text-accent-gold">GDD ↓</a>
+        </nav>
+      </div>
+
+      <div class="bg-desert-panel rounded-2xl border border-desert-border p-6 md:p-8 space-y-4">
+        <div class="flex flex-wrap items-center justify-between gap-3">
+          <h3 id="omnogovi-status-title" class="text-sm font-bold text-desert-100"><i class="fa-solid fa-circle-check text-accent-gold mr-2"></i>Өгөгдлийн статус</h3>
+          <span id="omnogovi-status-text" class="text-xs text-desert-400" aria-live="polite">Ачаалж байна…</span>
+        </div>
+        <ul id="omnogovi-status-list" class="grid grid-cols-1 gap-2 md:grid-cols-2 text-xs text-desert-200"></ul>
+      </div>
+
+      <div class="bg-desert-panel rounded-2xl border border-desert-border p-6 md:p-8 space-y-4">
+        <div class="flex flex-wrap items-center justify-between gap-3">
+          <div>
+            <h3 id="omnogovi-run-title" class="text-sm font-bold text-desert-100"><i class="fa-solid fa-play text-accent-gold mr-2"></i>Тохиромжтой байдлын шинжилгээ</h3>
+            <p class="mt-1 text-xs text-desert-400">data/omnogovi дахь оролтоор WLC тооцоолно</p>
+          </div>
+          <button id="omnogovi-run-btn" type="button" class="px-6 py-3 rounded-xl bg-gradient-to-r from-desert-500 to-accent-amber text-desert-950 font-semibold text-sm hover:brightness-110 transition shadow-lg glow-amber disabled:opacity-60 disabled:cursor-wait">Шинжилгээ ажиллуулах</button>
+        </div>
+        <p id="omnogovi-run-status" class="text-xs text-desert-300" aria-live="polite"></p>
+        <div id="omnogovi-run-result" class="grid grid-cols-2 gap-3 md:grid-cols-4 text-xs"></div>
+        <div id="omnogovi-run-table-wrap" class="hidden overflow-x-auto rounded-xl border border-desert-border/50">
+          <table class="w-full text-left text-xs border-collapse">
+            <thead class="bg-desert-950 text-desert-400">
+              <tr>
+                <th class="p-3 border-b border-desert-border"><button type="button" data-run-sort="id" class="font-semibold hover:text-accent-gold">ID</button></th>
+                <th class="p-3 border-b border-desert-border"><button type="button" data-run-sort="wlc_score" class="font-semibold hover:text-accent-gold">WLC оноо (0–1)</button></th>
+                <th class="p-3 border-b border-desert-border"><button type="button" data-run-sort="boolean_pass" class="font-semibold hover:text-accent-gold">Босго давсан</button></th>
+                <th class="p-3 border-b border-desert-border"><button type="button" data-run-sort="area_km2" class="font-semibold hover:text-accent-gold">Талбай (км²)</button></th>
+              </tr>
+            </thead>
+            <tbody id="omnogovi-run-body" class="divide-y divide-desert-border/30 text-desert-300"></tbody>
+          </table>
+        </div>
+        <details id="omnogovi-run-json-wrap" class="hidden">
+          <summary class="cursor-pointer text-xs text-desert-400">Хариултын JSON</summary>
+          <pre id="omnogovi-run-json" class="mt-2 max-h-80 overflow-auto rounded-xl bg-desert-950 p-4 text-[11px] text-desert-300"></pre>
+        </details>
+      </div>
+
+      <div class="bg-desert-panel rounded-2xl border border-desert-border p-6 md:p-8 space-y-4">
+        <div>
+          <h3 id="omnogovi-db-title" class="text-sm font-bold text-desert-100"><i class="fa-solid fa-database text-accent-gold mr-2"></i>Мэдээллийн сангийн тохиромжтой байдал</h3>
+          <p class="mt-1 text-xs text-desert-400">Доройтол, цөлжилтийн өөрчлөлт, галын дохио, уул уурхай. Утга өндөр байх тусам тохиромжтой (0–1).</p>
+        </div>
+        <p id="omnogovi-db-status" class="text-xs text-desert-300" aria-live="polite">Ачаалж байна…</p>
+        <div id="omnogovi-db-summary" class="grid grid-cols-2 gap-3 md:grid-cols-5 text-xs"></div>
+        <div class="overflow-x-auto rounded-xl border border-desert-border/50">
+          <table class="w-full text-left text-xs border-collapse">
+            <thead class="bg-desert-950 text-desert-400">
+              <tr>
+                <th class="p-3 border-b border-desert-border">Аймаг</th>
+                <th class="p-3 border-b border-desert-border">Доройтол (%)</th>
+                <th class="p-3 border-b border-desert-border">Цөлжилтийн өөрчлөлт (%)</th>
+                <th class="p-3 border-b border-desert-border">Галын дохио / 1000 км²·жил</th>
+                <th class="p-3 border-b border-desert-border">Уул уурхай (га)</th>
+                <th class="p-3 border-b border-desert-border">Тохиромжтой байдал</th>
+              </tr>
+            </thead>
+            <tbody id="omnogovi-db-body" class="divide-y divide-desert-border/30 text-desert-300"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="bg-desert-panel rounded-2xl border border-desert-border p-6 md:p-8 space-y-4">
+        <div>
+          <h3 id="omnogovi-gdd-title" class="text-sm font-bold text-desert-100"><i class="fa-solid fa-temperature-half text-accent-gold mr-2"></i>Дулааны нийлбэр (GDD)</h3>
+          <p class="mt-1 text-xs text-desert-400">Сүүлчийн хавар ба эхний намрын хүйтнийн огноо хооронд, base-ээс дээш температурын нийлбэр (°C·өдөр)</p>
+        </div>
+        <form id="omnogovi-gdd-form" class="flex flex-wrap items-end gap-3 text-xs text-desert-300">
+          <label class="flex flex-col gap-1">Сүүлчийн хавар<input id="omnogovi-spring" type="date" required class="bg-desert-card border border-desert-border text-desert-100 rounded-xl px-3 py-2 outline-none focus:border-accent-gold"></label>
+          <label class="flex flex-col gap-1">Эхний намар<input id="omnogovi-fall" type="date" required class="bg-desert-card border border-desert-border text-desert-100 rounded-xl px-3 py-2 outline-none focus:border-accent-gold"></label>
+          <label class="flex flex-col gap-1">Base (°C)<input id="omnogovi-base" type="number" step="0.5" value="10" class="w-24 bg-desert-card border border-desert-border text-desert-100 rounded-xl px-3 py-2 outline-none focus:border-accent-gold"></label>
+          <button id="omnogovi-gdd-btn" type="submit" class="px-6 py-2.5 rounded-xl bg-desert-card border border-desert-border text-desert-200 font-medium hover:bg-desert-border transition disabled:opacity-60">GDD тооцоолох</button>
+        </form>
+        <p id="omnogovi-gdd-status" class="text-xs text-desert-300" aria-live="polite"></p>
+        <div id="omnogovi-gdd-result" class="grid grid-cols-2 gap-3 md:grid-cols-4 text-xs"></div>
+      </div>
+    </section>
+
     <section id="methodology" class="tab-content">
       <div class="bg-desert-panel rounded-2xl border border-desert-border p-6 md:p-8 space-y-6">
         <div>
@@ -1229,7 +1369,8 @@ HTML_PAGE = """
         </div>
       </div>
     </section>
-  </main>
+    </main>
+  </div>
 
   <footer class="glass-panel border-t border-desert-border/60 py-6 px-4 lg:px-8 mt-12">
     <div class="max-w-7xl mx-auto flex flex-col md:flex-row items-center justify-between text-xs text-desert-400 gap-4">
@@ -1282,10 +1423,11 @@ HTML_PAGE = """
     };
     const aimagLabel = name => aimagNames[name] || name;
 
-    const allTabs = ['home', 'atlas', 'compare', 'database', 'resources', 'methodology'];
+    const allTabs = ['home', 'atlas', 'compare', 'database', 'resources', 'omnogovi', 'methodology'];
 
     function setActiveTab(tab) {
       if (tab !== 'atlas') stopLandMap();
+      if (tab === 'omnogovi') initOmnogoviTab();
       allTabs.forEach(name => {
         document.getElementById(name)?.classList.toggle('active', name === tab);
       });
@@ -1295,7 +1437,14 @@ HTML_PAGE = """
       document.querySelectorAll('.tab-btn').forEach(btn => {
         btn.classList.toggle('active', btn.dataset.tab === tab);
       });
+      document.querySelectorAll('.side-btn').forEach(btn => {
+        btn.classList.toggle('active', btn.dataset.tab === tab);
+      });
     }
+
+    document.querySelectorAll('.side-btn').forEach(btn => {
+      btn.addEventListener('click', () => setActiveTab(btn.dataset.tab));
+    });
 
     document.querySelectorAll('.tab-btn').forEach(btn => {
       btn.addEventListener('click', () => setActiveTab(btn.dataset.tab));
@@ -2202,7 +2351,230 @@ HTML_PAGE = """
     }
 
     initDashboard();
+
+    const omnogoviWeightingLabels = { expert: 'Шинжээчийн жин', equal: 'Тэнцүү жин', rank: 'Эрэмбэ' };
+    const omnogoviNumber = (value, digits = 2) => (value === null || value === undefined || Number.isNaN(Number(value)))
+      ? '—'
+      : Number(value).toLocaleString('mn-MN', { maximumFractionDigits: digits });
+    let omnogoviTabLoaded = false;
+
+    function omnogoviErrorText(error) {
+      return `Алдаа гарлаа: ${error.message}`;
+    }
+
+    async function fetchOmnogovi(url, options) {
+      const response = await fetch(url, options);
+      let body = null;
+      try {
+        body = await response.json();
+      } catch (parseError) {
+        body = null;
+      }
+      if (!response.ok) {
+        const detail = body && body.detail;
+        const message = typeof detail === 'string'
+          ? detail
+          : Array.isArray(detail) ? detail.map(item => item.msg).join('; ') : `HTTP ${response.status}`;
+        throw new Error(message);
+      }
+      return body;
+    }
+
+    function addOmnogoviStat(container, label, value) {
+      const card = document.createElement('div');
+      card.className = 'bg-desert-card p-4 rounded-xl border border-desert-border/60';
+      const valueEl = document.createElement('div');
+      valueEl.className = 'text-lg font-bold text-accent-gold';
+      valueEl.textContent = value;
+      const labelEl = document.createElement('div');
+      labelEl.className = 'text-[11px] text-desert-400 mt-1';
+      labelEl.textContent = label;
+      card.append(valueEl, labelEl);
+      container.appendChild(card);
+    }
+
+    function initOmnogoviTab() {
+      if (omnogoviTabLoaded) return;
+      omnogoviTabLoaded = true;
+      loadOmnogoviStatus();
+      loadOmnogoviDatabase();
+    }
+
+    async function loadOmnogoviStatus() {
+      const text = document.getElementById('omnogovi-status-text');
+      const list = document.getElementById('omnogovi-status-list');
+      text.textContent = 'Ачаалж байна…';
+      list.replaceChildren();
+      try {
+        const data = await fetchOmnogovi('/api/omnogovi/status');
+        const entries = Object.entries(data.files);
+        entries.forEach(([name, present]) => {
+          const item = document.createElement('li');
+          item.className = 'rounded-xl border border-desert-border/60 bg-desert-card px-4 py-2.5 flex items-center justify-between';
+          const label = document.createElement('span');
+          label.textContent = name;
+          const badge = document.createElement('span');
+          badge.className = present ? 'text-emerald-400 font-semibold' : 'text-desert-400';
+          badge.textContent = present ? 'Бэлэн' : 'Дутуу';
+          item.append(label, badge);
+          list.appendChild(item);
+        });
+        const readyCount = entries.filter(([, present]) => present).length;
+        text.textContent = `${readyCount}/${entries.length} файл бэлэн`;
+      } catch (error) {
+        text.textContent = omnogoviErrorText(error);
+        console.error('Omnogovi status failed:', error);
+      }
+    }
+
+    let omnogoviRunRows = [];
+    let omnogoviRunSort = { key: 'wlc_score', asc: false };
+
+    function renderOmnogoviRunTable() {
+      const body = document.getElementById('omnogovi-run-body');
+      const sorted = [...omnogoviRunRows].sort((a, b) => {
+        const av = a[omnogoviRunSort.key];
+        const bv = b[omnogoviRunSort.key];
+        if (av === null || av === undefined) return 1;
+        if (bv === null || bv === undefined) return -1;
+        const cmp = typeof av === 'boolean' ? Number(av) - Number(bv) : (av > bv ? 1 : av < bv ? -1 : 0);
+        return omnogoviRunSort.asc ? cmp : -cmp;
+      });
+      body.replaceChildren();
+      sorted.forEach(row => {
+        const tr = document.createElement('tr');
+        const pass = row.boolean_pass === null ? 'мэдээлэл байхгүй' : (row.boolean_pass ? 'Тийм' : 'Үгүй');
+        [row.id, omnogoviNumber(row.wlc_score, 3), pass, omnogoviNumber(row.area_km2, 2)].forEach(value => {
+          const td = document.createElement('td');
+          td.className = 'p-3';
+          td.textContent = value ?? 'мэдээлэл байхгүй';
+          tr.appendChild(td);
+        });
+        body.appendChild(tr);
+      });
+    }
+
+    document.querySelectorAll('[data-run-sort]').forEach(button => {
+      button.addEventListener('click', () => {
+        const key = button.dataset.runSort;
+        omnogoviRunSort = { key, asc: omnogoviRunSort.key === key ? !omnogoviRunSort.asc : true };
+        renderOmnogoviRunTable();
+      });
+    });
+
+    async function runOmnogoviSuitability() {
+      const button = document.getElementById('omnogovi-run-btn');
+      const status = document.getElementById('omnogovi-run-status');
+      const result = document.getElementById('omnogovi-run-result');
+      button.disabled = true;
+      status.textContent = 'Тооцоолж байна…';
+      result.replaceChildren();
+      document.getElementById('omnogovi-run-table-wrap').classList.add('hidden');
+      document.getElementById('omnogovi-run-json-wrap').classList.add('hidden');
+      try {
+        const data = await fetchOmnogovi('/api/omnogovi/run', { method: 'POST' });
+        const features = data.features || [];
+        const scores = features.map(feature => feature.wlc_score).filter(score => score !== null);
+        const meanScore = scores.length ? scores.reduce((sum, score) => sum + score, 0) / scores.length : null;
+        const passCount = features.filter(feature => feature.boolean_pass === true).length;
+        addOmnogoviStat(result, 'Судалгааны талбай (км²)', omnogoviNumber(data.study_area_km2, 1));
+        addOmnogoviStat(result, 'Жингийн арга', omnogoviWeightingLabels[data.weighting] || data.weighting);
+        addOmnogoviStat(result, 'Шалгуурын объект', omnogoviNumber(features.length, 0));
+        addOmnogoviStat(result, 'Дундаж WLC оноо (0–1)', omnogoviNumber(meanScore, 3));
+        if (data.boolean_and_criteria && data.boolean_and_criteria.length) {
+          addOmnogoviStat(result, 'Босго шалгуур давсан объект', `${omnogoviNumber(passCount, 0)} / ${features.length}`);
+        }
+        omnogoviRunRows = features.map(feature => ({ ...feature, id: String(feature.id) }));
+        renderOmnogoviRunTable();
+        document.getElementById('omnogovi-run-table-wrap').classList.remove('hidden');
+        document.getElementById('omnogovi-run-json').textContent = JSON.stringify(data, null, 2);
+        document.getElementById('omnogovi-run-json-wrap').classList.remove('hidden');
+        status.textContent = 'Тооцоолол дууслаа';
+      } catch (error) {
+        status.textContent = omnogoviErrorText(error);
+        console.error('Omnogovi run failed:', error);
+      } finally {
+        button.disabled = false;
+      }
+    }
+
+    async function loadOmnogoviDatabase() {
+      const status = document.getElementById('omnogovi-db-status');
+      const body = document.getElementById('omnogovi-db-body');
+      const summary = document.getElementById('omnogovi-db-summary');
+      status.textContent = 'Ачаалж байна…';
+      body.replaceChildren();
+      summary.replaceChildren();
+      try {
+        const data = await fetchOmnogovi('/api/omnogovi/database-suitability');
+        const cellClass = 'p-3';
+        data.aimags.forEach(row => {
+          const isOmnogovi = row.aimag === 'Ömnögovi';
+          const tr = document.createElement('tr');
+          tr.className = isOmnogovi ? 'bg-accent-amber/10 font-semibold text-desert-100' : '';
+          const values = [
+            aimagLabel(row.aimag),
+            omnogoviNumber(row.degradation_pct, 1),
+            omnogoviNumber(row.desert_change_pct, 1),
+            omnogoviNumber(row.fire_alerts_per_1000km2_yr, 2),
+            omnogoviNumber(row.mining_ha, 0),
+            omnogoviNumber(row.suitability, 3)
+          ];
+          values.forEach(value => {
+            const td = document.createElement('td');
+            td.className = cellClass;
+            td.textContent = value;
+            tr.appendChild(td);
+          });
+          body.appendChild(tr);
+        });
+        const omnogovi = data.omnogovi;
+        if (omnogovi) {
+          addOmnogoviStat(summary, 'Тохиромжтой байдал (0–1)', omnogoviNumber(omnogovi.suitability, 3));
+          addOmnogoviStat(summary, 'Доройтол (%)', omnogoviNumber(omnogovi.degradation_pct, 1));
+          addOmnogoviStat(summary, 'Цөлжилтийн өөрчлөлт (%)', omnogoviNumber(omnogovi.desert_change_pct, 1));
+          addOmnogoviStat(summary, 'Галын дохио / 1000 км²·жил', omnogoviNumber(omnogovi.fire_alerts_per_1000km2_yr, 2));
+          addOmnogoviStat(summary, 'Уул уурхай (га)', omnogoviNumber(omnogovi.mining_ha, 0));
+        }
+        status.textContent = `${data.aimags.length} аймгийн үнэлгээ`;
+      } catch (error) {
+        status.textContent = omnogoviErrorText(error);
+        console.error('Omnogovi database suitability failed:', error);
+      }
+    }
+
+    async function loadOmnogoviGdd(event) {
+      event.preventDefault();
+      const button = document.getElementById('omnogovi-gdd-btn');
+      const status = document.getElementById('omnogovi-gdd-status');
+      const result = document.getElementById('omnogovi-gdd-result');
+      const params = new URLSearchParams({
+        last_spring_frost: document.getElementById('omnogovi-spring').value,
+        first_fall_frost: document.getElementById('omnogovi-fall').value,
+        base: document.getElementById('omnogovi-base').value
+      });
+      button.disabled = true;
+      status.textContent = 'Тооцоолж байна…';
+      result.replaceChildren();
+      try {
+        const data = await fetchOmnogovi(`/api/omnogovi/gdd?${params}`);
+        addOmnogoviStat(result, 'Өсөлтийн улирлын GDD (°C·өдөр)', omnogoviNumber(data.growing_season_gdd, 1));
+        addOmnogoviStat(result, 'Суурь температур (°C)', omnogoviNumber(data.units.base_c, 1));
+        addOmnogoviStat(result, 'Сүүлчийн хаварын хүйтэн', data.last_spring_frost);
+        addOmnogoviStat(result, 'Эхний намрын хүйтэн', data.first_fall_frost);
+        status.textContent = 'Тооцоолол дууслаа';
+      } catch (error) {
+        status.textContent = omnogoviErrorText(error);
+        console.error('Omnogovi GDD failed:', error);
+      } finally {
+        button.disabled = false;
+      }
+    }
+
+    document.getElementById('omnogovi-run-btn').addEventListener('click', runOmnogoviSuitability);
+    document.getElementById('omnogovi-gdd-form').addEventListener('submit', loadOmnogoviGdd);
   </script>
+
 </body>
 </html>
 """
