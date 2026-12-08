@@ -709,43 +709,49 @@ HTML_PAGE = """
 
     <main class="min-w-0 w-full">
     <section id="home" class="tab-content active space-y-10">
-      <div class="relative rounded-3xl overflow-hidden border border-desert-border bg-gradient-to-r from-desert-950 via-desert-panel to-desert-card p-8 md:p-12">
+      <div class="relative rounded-3xl overflow-hidden border border-accent-amber/20 bg-gradient-to-br from-desert-950 via-desert-panel to-desert-card p-8 md:p-14 shadow-[0_30px_80px_-30px_rgba(217,119,6,0.35)]">
         <div class="absolute inset-0 opacity-10 bg-[radial-gradient(#d97706_1px,transparent_1px)] [background-size:16px_16px]"></div>
-        <div class="relative z-10 max-w-2xl space-y-4">
-          <span class="inline-flex items-center px-3 py-1 rounded-full text-xs font-semibold bg-desert-500/20 text-accent-gold border border-desert-500/30">
-            <i class="fa-solid fa-earth-asia mr-1.5"></i> Орон зайн ГИС Атлас
+        <div class="absolute -top-24 -right-20 h-72 w-72 rounded-full bg-accent-amber/15 blur-3xl"></div>
+        <div class="relative z-10 max-w-2xl space-y-6">
+          <span class="inline-flex items-center gap-2 px-3 py-1 rounded-full text-xs font-semibold tracking-wide bg-desert-500/20 text-accent-gold border border-desert-500/30">
+            <i class="fa-solid fa-earth-asia"></i> Орон зайн ГИС Атлас
           </span>
-          <h1 class="text-3xl md:text-5xl font-extrabold text-desert-100 tracking-tight leading-tight">
-            Өөрчлөгдөж буй газар нутаг.<br>
-            <span class="text-transparent bg-clip-text bg-gradient-to-r from-accent-gold via-desert-400 to-accent-amber">Урт хугацааны чиг хандлага.</span>
+          <h1 class="text-4xl md:text-6xl font-black text-desert-100 tracking-tight leading-[1.05]">
+            Өөрчлөгдөж буй<br>
+            <span class="text-transparent bg-clip-text bg-gradient-to-r from-accent-gold via-accent-amber to-desert-400">газар нутаг.</span>
           </h1>
-          <p class="text-desert-300 text-sm md:text-base leading-relaxed">
-            Газрын доройтлын үнэлгээ болон байгаль орчны мэдээллийг үзнэ үү.
+          <div class="h-1 w-16 rounded-full bg-gradient-to-r from-accent-amber to-transparent"></div>
+          <p class="text-desert-200/90 text-base md:text-lg leading-relaxed max-w-xl">
+            Урт хугацааны чиг хандлага: газрын доройтлын үнэлгээ болон байгаль орчны мэдээллийг нэг дороос үзнэ үү.
           </p>
         </div>
-        <div class="mt-8 grid grid-cols-3 gap-4 text-center max-w-2xl relative z-10">
-          <div class="bg-desert-950/80 p-4 rounded-2xl border border-desert-border/60">
-            <div id="home-aimags" class="text-2xl font-bold text-accent-gold">22</div>
-            <div class="text-xs text-desert-400">Аймаг, нийслэл</div>
+        <div class="relative z-10 mt-10 grid grid-cols-1 sm:grid-cols-3 gap-4 text-center max-w-3xl">
+          <div class="rounded-2xl border border-desert-border/60 bg-desert-950/70 backdrop-blur p-5 shadow-lg">
+            <div id="home-aimags" class="text-3xl font-extrabold text-accent-gold">22</div>
+            <div class="mt-1 text-xs text-desert-400">Аймаг, нийслэл</div>
           </div>
-          <div class="bg-desert-950/80 p-4 rounded-2xl border border-desert-border/60">
-            <div id="home-records" class="text-2xl font-bold text-accent-gold">—</div>
-            <div id="home-land-label" class="text-xs text-desert-400">Доройтсон талбай (км²)</div>
+          <div class="rounded-2xl border border-desert-border/60 bg-desert-950/70 backdrop-blur p-5 shadow-lg">
+            <div id="home-records" class="text-3xl font-extrabold text-accent-gold">—</div>
+            <div id="home-land-label" class="mt-1 text-xs text-desert-400">Доройтсон талбай (км²)</div>
           </div>
-          <div class="bg-desert-950/80 p-4 rounded-2xl border border-desert-border/60">
-            <div id="home-years" class="text-2xl font-bold text-accent-gold">—</div>
-            <div class="text-xs text-desert-400">Үнэлгээний хугацаа</div>
+          <div class="rounded-2xl border border-desert-border/60 bg-desert-950/70 backdrop-blur p-5 shadow-lg">
+            <div id="home-years" class="text-3xl font-extrabold text-accent-gold">—</div>
+            <div class="mt-1 text-xs text-desert-400">Үнэлгээний хугацаа</div>
           </div>
         </div>
       </div>
 
       <div>
-        <div class="flex items-center justify-between mb-4">
-          <h2 class="text-xl font-bold text-desert-100 flex items-center"><i class="fa-solid fa-layer-group text-accent-gold mr-2.5"></i> Бүсчилсэн Шинжилгээ</h2>
+        <div class="flex flex-wrap items-end justify-between gap-2 mb-6 pb-3 border-b border-desert-border/60">
+          <div>
+            <p class="text-[10px] font-bold uppercase tracking-[0.2em] text-accent-amber mb-1">Бүс нутаг</p>
+            <h2 class="text-2xl font-extrabold text-desert-100 flex items-center"><i class="fa-solid fa-layer-group text-accent-gold mr-3 text-xl"></i> Бүсчилсэн шинжилгээ</h2>
+          </div>
           <span class="text-xs text-desert-400">Бүс нутгийн ангилал</span>
         </div>
         <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
-          <div class="bg-desert-panel rounded-2xl p-6 border border-desert-border hover:border-desert-500/50 transition group">
+          <div class="relative overflow-hidden bg-desert-panel rounded-2xl p-6 border border-desert-border hover:-translate-y-1 hover:border-accent-amber/50 hover:shadow-[0_20px_50px_-25px_rgba(217,119,6,0.5)] transition duration-300 group">
+            <div class="absolute inset-x-0 top-0 h-0.5 bg-gradient-to-r from-accent-amber to-transparent opacity-70"></div>
             <div class="flex items-center justify-between mb-3">
               <span class="text-xs font-bold text-accent-amber uppercase tracking-wider">Өмнөд Бүс</span>
               <i class="fa-solid fa-sun text-desert-500 group-hover:scale-110 transition"></i>
@@ -757,7 +763,8 @@ HTML_PAGE = """
             </button>
           </div>
 
-          <div class="bg-desert-panel rounded-2xl p-6 border border-desert-border hover:border-desert-500/50 transition group">
+          <div class="relative overflow-hidden bg-desert-panel rounded-2xl p-6 border border-desert-border hover:-translate-y-1 hover:border-accent-amber/50 hover:shadow-[0_20px_50px_-25px_rgba(217,119,6,0.5)] transition duration-300 group">
+            <div class="absolute inset-x-0 top-0 h-0.5 bg-gradient-to-r from-accent-amber to-transparent opacity-70"></div>
             <div class="flex items-center justify-between mb-3">
               <span class="text-xs font-bold text-accent-amber uppercase tracking-wider">Баруун Бүс</span>
               <i class="fa-solid fa-mountain text-desert-500 group-hover:scale-110 transition"></i>
@@ -769,7 +776,8 @@ HTML_PAGE = """
             </button>
           </div>
 
-          <div class="bg-desert-panel rounded-2xl p-6 border border-desert-border hover:border-desert-500/50 transition group">
+          <div class="relative overflow-hidden bg-desert-panel rounded-2xl p-6 border border-desert-border hover:-translate-y-1 hover:border-accent-amber/50 hover:shadow-[0_20px_50px_-25px_rgba(217,119,6,0.5)] transition duration-300 group">
+            <div class="absolute inset-x-0 top-0 h-0.5 bg-gradient-to-r from-accent-amber to-transparent opacity-70"></div>
             <div class="flex items-center justify-between mb-3">
               <span class="text-xs font-bold text-accent-amber uppercase tracking-wider">Зүүн Бүс</span>
               <i class="fa-solid fa-wind text-desert-500 group-hover:scale-110 transition"></i>
