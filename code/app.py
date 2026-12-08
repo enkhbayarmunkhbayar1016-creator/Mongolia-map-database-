@@ -703,16 +703,8 @@ HTML_PAGE = """
           <p class="text-desert-300 text-sm md:text-base leading-relaxed">
             Газрын доройтлын үнэлгээ болон байгаль орчны мэдээллийг үзнэ үү.
           </p>
-          <div class="flex flex-wrap gap-4 pt-2">
-            <button data-tab="atlas" class="tab-btn px-6 py-3 rounded-xl bg-gradient-to-r from-desert-500 to-accent-amber text-desert-950 font-semibold text-sm hover:brightness-110 transition shadow-lg glow-amber flex items-center">
-              Атлас үзэх <i class="fa-solid fa-arrow-right-long ml-2"></i>
-            </button>
-            <button data-tab="database" class="tab-btn px-6 py-3 rounded-xl bg-desert-card border border-desert-border text-desert-200 font-medium text-sm hover:bg-desert-border transition flex items-center">
-              Мэдээллийн сан <i class="fa-solid fa-table-list ml-2 text-desert-400"></i>
-            </button>
-          </div>
         </div>
-        <div class="mt-8 md:mt-0 md:absolute md:right-8 md:bottom-8 grid grid-cols-3 gap-4 text-center">
+        <div class="mt-8 grid grid-cols-3 gap-4 text-center max-w-2xl relative z-10">
           <div class="bg-desert-950/80 p-4 rounded-2xl border border-desert-border/60">
             <div id="home-aimags" class="text-2xl font-bold text-accent-gold">22</div>
             <div class="text-xs text-desert-400">Аймаг, нийслэл</div>
