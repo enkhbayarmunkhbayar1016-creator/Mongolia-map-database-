@@ -622,11 +622,17 @@ HTML_PAGE = """
     .glow-amber { box-shadow: 0 0 25px -5px rgba(217, 119, 6, 0.35); }
     .tab-content { display: none; }
     .tab-content.active { display: block; }
-    .nav-btn.active {
+    .nav-btn.active,
+    .side-btn.active {
       background: rgba(38, 31, 27, 0.95);
       color: #f7d38d;
       box-shadow: inset 0 0 0 1px rgba(191, 131, 70, 0.2);
     }
+    .omnogovi-jump {
+      border: 1px solid rgba(191, 131, 70, 0.25);
+      background: rgba(38, 31, 27, 0.6);
+    }
+    [id^="omnogovi-"][id$="-title"] { scroll-margin-top: 7rem; }
     .map-aimag {
       transition: all 0.2s ease;
       cursor: pointer;
@@ -688,7 +694,20 @@ HTML_PAGE = """
     </div>
   </header>
 
-  <main class="flex-grow max-w-7xl w-full mx-auto px-4 lg:px-8 py-6">
+  <div class="flex-grow w-full max-w-7xl mx-auto px-4 lg:px-8 py-6 lg:grid lg:grid-cols-[200px_minmax(0,1fr)] lg:gap-8">
+    <aside class="hidden lg:block">
+      <div class="sticky top-24 space-y-1 rounded-2xl border border-desert-border bg-desert-panel p-4">
+        <p class="mb-3 text-[10px] font-semibold uppercase tracking-[0.2em] text-desert-400">Шүүлтүүр</p>
+        <button data-tab="home" class="side-btn active w-full text-left px-3 py-2 rounded-lg text-sm text-desert-300 hover:text-desert-100 hover:bg-desert-card/50">Бүгд</button>
+        <button data-tab="atlas" class="side-btn w-full text-left px-3 py-2 rounded-lg text-sm text-desert-300 hover:text-desert-100 hover:bg-desert-card/50">Атлас</button>
+        <button data-tab="compare" class="side-btn w-full text-left px-3 py-2 rounded-lg text-sm text-desert-300 hover:text-desert-100 hover:bg-desert-card/50">Харьцуулах</button>
+        <button data-tab="database" class="side-btn w-full text-left px-3 py-2 rounded-lg text-sm text-desert-300 hover:text-desert-100 hover:bg-desert-card/50">Мэдээллийн сан</button>
+        <button data-tab="omnogovi" class="side-btn w-full text-left px-3 py-2 rounded-lg text-sm text-desert-300 hover:text-desert-100 hover:bg-desert-card/50">Өмнөговь</button>
+        <button data-tab="methodology" class="side-btn w-full text-left px-3 py-2 rounded-lg text-sm text-desert-300 hover:text-desert-100 hover:bg-desert-card/50">Арга зүй</button>
+      </div>
+    </aside>
+
+    <main class="min-w-0 w-full">
     <section id="home" class="tab-content active space-y-10">
       <div class="relative rounded-3xl overflow-hidden border border-desert-border bg-gradient-to-r from-desert-950 via-desert-panel to-desert-card p-8 md:p-12">
         <div class="absolute inset-0 opacity-10 bg-[radial-gradient(#d97706_1px,transparent_1px)] [background-size:16px_16px]"></div>
@@ -1185,11 +1204,17 @@ HTML_PAGE = """
       <div class="bg-desert-panel rounded-2xl border border-desert-border p-6 md:p-8 space-y-2">
         <h2 class="text-xl font-bold text-desert-100 flex items-center"><i class="fa-solid fa-layer-group text-accent-gold mr-2.5"></i> Өмнөговь аймгийн үнэлгээ</h2>
         <p class="text-sm text-desert-300">Цөлжилт, гал, уул уурхайн шалгуураар бодсон тохиромжтой байдал, дулааны нийлбэр (GDD)</p>
+        <nav class="mt-4 flex flex-wrap gap-2 text-xs text-desert-200" aria-label="Өмнөговийн хэсгүүд">
+          <a href="#omnogovi-status-title" class="omnogovi-jump rounded-full px-4 py-2 hover:text-accent-gold">Статус ↓</a>
+          <a href="#omnogovi-run-title" class="omnogovi-jump rounded-full px-4 py-2 hover:text-accent-gold">Тохиромжтой байдал ↓</a>
+          <a href="#omnogovi-db-title" class="omnogovi-jump rounded-full px-4 py-2 hover:text-accent-gold">Мэдээллийн сан ↓</a>
+          <a href="#omnogovi-gdd-title" class="omnogovi-jump rounded-full px-4 py-2 hover:text-accent-gold">GDD ↓</a>
+        </nav>
       </div>
 
       <div class="bg-desert-panel rounded-2xl border border-desert-border p-6 md:p-8 space-y-4">
         <div class="flex flex-wrap items-center justify-between gap-3">
-          <h3 class="text-sm font-bold text-desert-100"><i class="fa-solid fa-circle-check text-accent-gold mr-2"></i>Өгөгдлийн статус</h3>
+          <h3 id="omnogovi-status-title" class="text-sm font-bold text-desert-100"><i class="fa-solid fa-circle-check text-accent-gold mr-2"></i>Өгөгдлийн статус</h3>
           <span id="omnogovi-status-text" class="text-xs text-desert-400" aria-live="polite">Ачаалж байна…</span>
         </div>
         <ul id="omnogovi-status-list" class="grid grid-cols-1 gap-2 md:grid-cols-2 text-xs text-desert-200"></ul>
@@ -1198,7 +1223,7 @@ HTML_PAGE = """
       <div class="bg-desert-panel rounded-2xl border border-desert-border p-6 md:p-8 space-y-4">
         <div class="flex flex-wrap items-center justify-between gap-3">
           <div>
-            <h3 class="text-sm font-bold text-desert-100"><i class="fa-solid fa-play text-accent-gold mr-2"></i>Тохиромжтой байдлын шинжилгээ</h3>
+            <h3 id="omnogovi-run-title" class="text-sm font-bold text-desert-100"><i class="fa-solid fa-play text-accent-gold mr-2"></i>Тохиромжтой байдлын шинжилгээ</h3>
             <p class="mt-1 text-xs text-desert-400">data/omnogovi дахь оролтоор WLC тооцоолно</p>
           </div>
           <button id="omnogovi-run-btn" type="button" class="px-6 py-3 rounded-xl bg-gradient-to-r from-desert-500 to-accent-amber text-desert-950 font-semibold text-sm hover:brightness-110 transition shadow-lg glow-amber disabled:opacity-60 disabled:cursor-wait">Шинжилгээ ажиллуулах</button>
@@ -1209,7 +1234,7 @@ HTML_PAGE = """
 
       <div class="bg-desert-panel rounded-2xl border border-desert-border p-6 md:p-8 space-y-4">
         <div>
-          <h3 class="text-sm font-bold text-desert-100"><i class="fa-solid fa-database text-accent-gold mr-2"></i>Мэдээллийн сангийн тохиромжтой байдал</h3>
+          <h3 id="omnogovi-db-title" class="text-sm font-bold text-desert-100"><i class="fa-solid fa-database text-accent-gold mr-2"></i>Мэдээллийн сангийн тохиромжтой байдал</h3>
           <p class="mt-1 text-xs text-desert-400">Доройтол, цөлжилтийн өөрчлөлт, галын дохио, уул уурхай. Утга өндөр байх тусам тохиромжтой (0–1).</p>
         </div>
         <p id="omnogovi-db-status" class="text-xs text-desert-300" aria-live="polite">Ачаалж байна…</p>
@@ -1233,7 +1258,7 @@ HTML_PAGE = """
 
       <div class="bg-desert-panel rounded-2xl border border-desert-border p-6 md:p-8 space-y-4">
         <div>
-          <h3 class="text-sm font-bold text-desert-100"><i class="fa-solid fa-temperature-half text-accent-gold mr-2"></i>Дулааны нийлбэр (GDD)</h3>
+          <h3 id="omnogovi-gdd-title" class="text-sm font-bold text-desert-100"><i class="fa-solid fa-temperature-half text-accent-gold mr-2"></i>Дулааны нийлбэр (GDD)</h3>
           <p class="mt-1 text-xs text-desert-400">Сүүлчийн хавар ба эхний намрын хүйтнийн огноо хооронд, base-ээс дээш температурын нийлбэр (°C·өдөр)</p>
         </div>
         <form id="omnogovi-gdd-form" class="flex flex-wrap items-end gap-3 text-xs text-desert-300">
@@ -1289,7 +1314,8 @@ HTML_PAGE = """
         </div>
       </div>
     </section>
-  </main>
+    </main>
+  </div>
 
   <footer class="glass-panel border-t border-desert-border/60 py-6 px-4 lg:px-8 mt-12">
     <div class="max-w-7xl mx-auto flex flex-col md:flex-row items-center justify-between text-xs text-desert-400 gap-4">
@@ -1356,7 +1382,14 @@ HTML_PAGE = """
       document.querySelectorAll('.tab-btn').forEach(btn => {
         btn.classList.toggle('active', btn.dataset.tab === tab);
       });
+      document.querySelectorAll('.side-btn').forEach(btn => {
+        btn.classList.toggle('active', btn.dataset.tab === tab);
+      });
     }
+
+    document.querySelectorAll('.side-btn').forEach(btn => {
+      btn.addEventListener('click', () => setActiveTab(btn.dataset.tab));
+    });
 
     document.querySelectorAll('.tab-btn').forEach(btn => {
       btn.addEventListener('click', () => setActiveTab(btn.dataset.tab));
