@@ -675,7 +675,7 @@ HTML_PAGE = """
 
       <div class="flex items-center space-x-3">
         <div class="hidden sm:flex items-center bg-desert-card px-3 py-1.5 rounded-lg border border-desert-border text-xs text-desert-300">
-          <span class="w-2 h-2 rounded-full bg-emerald-500 mr-2 animate-pulse"></span>
+          <span class="w-2 h-2 rounded-full bg-emerald-500 mr-2"></span>
           МАЛЫН ТООЛЛОГО 2002–2025
         </div>
         <button id="mobile-menu-btn" class="md:hidden text-desert-200 hover:text-white p-2 text-lg">
@@ -1238,6 +1238,23 @@ HTML_PAGE = """
         </div>
         <p id="omnogovi-run-status" class="text-xs text-desert-300" aria-live="polite"></p>
         <div id="omnogovi-run-result" class="grid grid-cols-2 gap-3 md:grid-cols-4 text-xs"></div>
+        <div id="omnogovi-run-table-wrap" class="hidden overflow-x-auto rounded-xl border border-desert-border/50">
+          <table class="w-full text-left text-xs border-collapse">
+            <thead class="bg-desert-950 text-desert-400">
+              <tr>
+                <th class="p-3 border-b border-desert-border"><button type="button" data-run-sort="id" class="font-semibold hover:text-accent-gold">ID</button></th>
+                <th class="p-3 border-b border-desert-border"><button type="button" data-run-sort="wlc_score" class="font-semibold hover:text-accent-gold">WLC оноо (0–1)</button></th>
+                <th class="p-3 border-b border-desert-border"><button type="button" data-run-sort="boolean_pass" class="font-semibold hover:text-accent-gold">Босго давсан</button></th>
+                <th class="p-3 border-b border-desert-border"><button type="button" data-run-sort="area_km2" class="font-semibold hover:text-accent-gold">Талбай (км²)</button></th>
+              </tr>
+            </thead>
+            <tbody id="omnogovi-run-body" class="divide-y divide-desert-border/30 text-desert-300"></tbody>
+          </table>
+        </div>
+        <details id="omnogovi-run-json-wrap" class="hidden">
+          <summary class="cursor-pointer text-xs text-desert-400">Хариултын JSON</summary>
+          <pre id="omnogovi-run-json" class="mt-2 max-h-80 overflow-auto rounded-xl bg-desert-950 p-4 text-[11px] text-desert-300"></pre>
+        </details>
       </div>
 
       <div class="bg-desert-panel rounded-2xl border border-desert-border p-6 md:p-8 space-y-4">
@@ -2380,6 +2397,41 @@ HTML_PAGE = """
       }
     }
 
+    let omnogoviRunRows = [];
+    let omnogoviRunSort = { key: 'wlc_score', asc: false };
+
+    function renderOmnogoviRunTable() {
+      const body = document.getElementById('omnogovi-run-body');
+      const sorted = [...omnogoviRunRows].sort((a, b) => {
+        const av = a[omnogoviRunSort.key];
+        const bv = b[omnogoviRunSort.key];
+        if (av === null || av === undefined) return 1;
+        if (bv === null || bv === undefined) return -1;
+        const cmp = typeof av === 'boolean' ? Number(av) - Number(bv) : (av > bv ? 1 : av < bv ? -1 : 0);
+        return omnogoviRunSort.asc ? cmp : -cmp;
+      });
+      body.replaceChildren();
+      sorted.forEach(row => {
+        const tr = document.createElement('tr');
+        const pass = row.boolean_pass === null ? 'мэдээлэл байхгүй' : (row.boolean_pass ? 'Тийм' : 'Үгүй');
+        [row.id, omnogoviNumber(row.wlc_score, 3), pass, omnogoviNumber(row.area_km2, 2)].forEach(value => {
+          const td = document.createElement('td');
+          td.className = 'p-3';
+          td.textContent = value ?? 'мэдээлэл байхгүй';
+          tr.appendChild(td);
+        });
+        body.appendChild(tr);
+      });
+    }
+
+    document.querySelectorAll('[data-run-sort]').forEach(button => {
+      button.addEventListener('click', () => {
+        const key = button.dataset.runSort;
+        omnogoviRunSort = { key, asc: omnogoviRunSort.key === key ? !omnogoviRunSort.asc : true };
+        renderOmnogoviRunTable();
+      });
+    });
+
     async function runOmnogoviSuitability() {
       const button = document.getElementById('omnogovi-run-btn');
       const status = document.getElementById('omnogovi-run-status');
@@ -2387,6 +2439,8 @@ HTML_PAGE = """
       button.disabled = true;
       status.textContent = 'Тооцоолж байна…';
       result.replaceChildren();
+      document.getElementById('omnogovi-run-table-wrap').classList.add('hidden');
+      document.getElementById('omnogovi-run-json-wrap').classList.add('hidden');
       try {
         const data = await fetchOmnogovi('/api/omnogovi/run', { method: 'POST' });
         const features = data.features || [];
@@ -2400,6 +2454,11 @@ HTML_PAGE = """
         if (data.boolean_and_criteria && data.boolean_and_criteria.length) {
           addOmnogoviStat(result, 'Босго шалгуур давсан объект', `${omnogoviNumber(passCount, 0)} / ${features.length}`);
         }
+        omnogoviRunRows = features.map(feature => ({ ...feature, id: String(feature.id) }));
+        renderOmnogoviRunTable();
+        document.getElementById('omnogovi-run-table-wrap').classList.remove('hidden');
+        document.getElementById('omnogovi-run-json').textContent = JSON.stringify(data, null, 2);
+        document.getElementById('omnogovi-run-json-wrap').classList.remove('hidden');
         status.textContent = 'Тооцоолол дууслаа';
       } catch (error) {
         status.textContent = omnogoviErrorText(error);
