@@ -17,6 +17,7 @@ import pandas as pd
 from fastapi import APIRouter, HTTPException, Query
 from shapely.ops import unary_union
 
+from app.services import omnogovi_criteria
 from app.services import omnogovi_model as model
 
 PROJECT_ROOT = Path(__file__).resolve().parents[2]
@@ -179,6 +180,36 @@ def run_suitability() -> Dict[str, Any]:
         "weights": weights,
         "boolean_and_criteria": threshold_names,
         "features": features,
+    }
+
+
+@router.get("/database-suitability")
+def database_suitability() -> Dict[str, Any]:
+    """Desertification, fire and mining suitability per aimag, from database/ files.
+
+    Higher suitability means lower pressure. Missing criteria drop out and the
+    remaining weights are renormalized per aimag (see `criteria_used`).
+    """
+    try:
+        table = omnogovi_criteria.build_criteria_table()
+        scored = omnogovi_criteria.score_aimags(table)
+    except (OSError, KeyError, ValueError) as exc:
+        raise HTTPException(status_code=500, detail=f"database criteria failed: {exc}")
+    ranking = scored.sort_values("suitability", ascending=False, na_position="last")
+    return {
+        "units": {
+            "degradation_pct": "% of valid area",
+            "desert_change_pct": "% change in mean monthly desert area",
+            "fire_count_mean": "occurrences per year",
+            "mining_ha": "hectares",
+            "suitability": "0-1 WLC over available criteria; higher is more suitable",
+        },
+        "criteria": omnogovi_criteria.CRITERIA,
+        "omnogovi": omnogovi_criteria.omnogovi_result(scored),
+        "aimags": [
+            {"aimag": name, **{k: _json_value(v) for k, v in row.items()}}
+            for name, row in ranking.iterrows()
+        ],
     }
 
 
