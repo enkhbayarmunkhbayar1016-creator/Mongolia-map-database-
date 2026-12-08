@@ -140,3 +140,41 @@ def test_aggregate_by_month_and_year():
 def test_unit_conversions_are_explicit():
     assert m.hectares_to_km2(100) == pytest.approx(1.0)
     assert m.per_sq_mile_to_per_km2(2.589988110336) == pytest.approx(1.0)
+
+
+def test_wlc_available_renormalizes_over_present_criteria():
+    layers = {"a": np.array([1.0, np.nan, np.nan]), "b": np.array([0.0, 0.5, np.nan])}
+    weights = {"a": 0.6, "b": 0.4}
+    score = m.weighted_linear_combination_available(layers, weights)
+    assert score[0] == pytest.approx(0.6)
+    assert score[1] == pytest.approx(0.5)
+    assert np.isnan(score[2])
+
+
+def test_criteria_thresholds_and_weights():
+    from app.services import omnogovi_criteria as c
+
+    degradation = c.CRITERIA["degradation_pct"]["reclass"]
+    assert c._reclass(np.array([0.0, 10.0, 20.0]), degradation) == pytest.approx([1.0, 0.5, 0.0])
+    mining = c.CRITERIA["mining_ha"]["reclass"]
+    assert c._reclass(np.array([99.9, 100.0, 500.0]), mining) == pytest.approx([1.0, 0.5, 0.0])
+    assert sum(spec["weight"] for spec in c.CRITERIA.values()) == pytest.approx(1.0)
+
+
+def test_fire_loader_skips_aggregates_and_omnogovi_is_missing():
+    from app.services import omnogovi_criteria as c
+
+    fires = c.load_fire_counts()
+    assert not set(fires) & c.FIRE_AGGREGATE_LABELS
+    assert c.OMNOGOVI not in fires
+
+
+def test_omnogovi_suitability_drops_missing_fire_criterion():
+    from app.services import omnogovi_criteria as c
+
+    scored = c.score_aimags(c.build_criteria_table())
+    result = c.omnogovi_result(scored)
+    assert result["fire_count_mean"] is None
+    assert result["criteria_used"] == 3
+    assert result["mining_ha"] == pytest.approx(1725.5)
+    assert 0.0 <= result["suitability"] <= 1.0

@@ -138,6 +138,31 @@ def weighted_linear_combination(
     return score
 
 
+def weighted_linear_combination_available(
+    layers: Mapping[str, np.ndarray], weights: Mapping[str, float]
+) -> np.ndarray:
+    """WLC over the criteria that are available in each cell.
+
+    Missing values (NaN) drop out and the remaining weights are renormalized to
+    sum to 1 per cell. Cells with no available criterion are NaN.
+    """
+    if set(layers) != set(weights):
+        raise ValueError("layers and weights must have the same criteria")
+    arrays = {name: np.asarray(layers[name], dtype=float) for name in weights}
+    if len({arr.shape for arr in arrays.values()}) != 1:
+        raise ValueError("all layers must have the same shape")
+    shape = next(iter(arrays.values())).shape
+    numerator = np.zeros(shape, dtype=float)
+    denominator = np.zeros(shape, dtype=float)
+    for name, arr in arrays.items():
+        available = ~np.isnan(arr)
+        numerator = numerator + np.where(available, weights[name] * arr, 0.0)
+        denominator = denominator + np.where(available, weights[name], 0.0)
+    with np.errstate(divide="ignore", invalid="ignore"):
+        score = numerator / denominator
+    return np.where(denominator > 0, score, np.nan)
+
+
 def _as_binary(layer) -> np.ndarray:
     arr = np.asarray(layer, dtype=float)
     if not np.all(np.isnan(arr) | (arr == 0.0) | (arr == 1.0)):
