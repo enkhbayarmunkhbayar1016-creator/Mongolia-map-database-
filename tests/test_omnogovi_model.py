@@ -1,6 +1,7 @@
 from datetime import date
 
 import numpy as np
+import pandas as pd
 import pytest
 from shapely.geometry import Point, box
 
@@ -161,20 +162,36 @@ def test_criteria_thresholds_and_weights():
     assert sum(spec["weight"] for spec in c.CRITERIA.values()) == pytest.approx(1.0)
 
 
-def test_fire_loader_skips_aggregates_and_omnogovi_is_missing():
+def test_fire_alerts_use_only_nominal_and_high_confidence():
     from app.services import omnogovi_criteria as c
 
-    fires = c.load_fire_counts()
-    assert not set(fires) & c.FIRE_AGGREGATE_LABELS
-    assert c.OMNOGOVI not in fires
+    alerts = pd.DataFrame(
+        {
+            "alert__year": [2024, 2024, 2024],
+            "alert__count": [10, 5, 100],
+            "confidence__cat": ["n", "h", "l"],
+        }
+    )
+    assert c.mean_annual_alerts(alerts, last_year=2024, window=1) == pytest.approx(15.0)
 
 
-def test_omnogovi_suitability_drops_missing_fire_criterion():
+def test_fire_missing_years_count_as_zero():
+    from app.services import omnogovi_criteria as c
+
+    alerts = pd.DataFrame(
+        {"alert__year": [2025], "alert__count": [20], "confidence__cat": ["n"]}
+    )
+    assert c.mean_annual_alerts(alerts, last_year=2025, window=5) == pytest.approx(4.0)
+    assert c.alerts_per_1000km2(20.0, 164132.34) == pytest.approx(20.0 / 164.13234)
+
+
+def test_omnogovi_suitability_uses_fire_criterion():
     from app.services import omnogovi_criteria as c
 
     scored = c.score_aimags(c.build_criteria_table())
     result = c.omnogovi_result(scored)
-    assert result["fire_count_mean"] is None
-    assert result["criteria_used"] == 3
+    assert result["fire_alerts_per_1000km2_yr"] is not None
+    assert result["fire_alerts_per_1000km2_yr"] > 0
+    assert result["criteria_used"] == 4
     assert result["mining_ha"] == pytest.approx(1725.5)
     assert 0.0 <= result["suitability"] <= 1.0

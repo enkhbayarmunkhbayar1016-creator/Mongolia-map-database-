@@ -1,7 +1,7 @@
-"""Aimag-level desertification, fire and mining criteria built from database/ files.
+"""Aimag-level desertification, fire and mining criteria.
 
-Each criterion keeps its source unit in its name. Ömnögovi has no fire record in
-nso_forest_fires.json, so its fire criterion is None and drops out of the WLC.
+Each criterion keeps its source unit in its name. Fire uses VIIRS satellite
+alert counts for Ömnögovi (data/omnogovi), which are not area burned.
 """
 
 from __future__ import annotations
@@ -22,14 +22,16 @@ TRENDS_PATH = DATABASE_DIR / "trends_earth_land_degradation.json"
 MONTHLY_DESERT_PATH = DATABASE_DIR / "mongolia_desert_monthly_aimags.csv"
 FIRE_PATH = DATABASE_DIR / "nso_forest_fires.json"
 MINING_PATH = DATABASE_DIR / "mrpam_mining_work_area.json"
+VIIRS_ALERTS_PATH = PROJECT_ROOT / "data" / "omnogovi" / "viirs_alerts__count.csv"
 
 OMNOGOVI = "\u00d6mn\u00f6govi"
 DESERT_BASE_YEAR = 2002
 DESERT_LATEST_YEAR = 2022
+# 2026 is partial in the VIIRS file, so the window ends at the last complete year.
+FIRE_LAST_COMPLETE_YEAR = 2025
 FIRE_WINDOW_YEARS = 5
-FIRE_AGGREGATE_LABELS = frozenset(
-    {"Total", "Western region", "Khangai region", "Central region", "Eastern region"}
-)
+# VIIRS confidence categories: l = low, n = nominal, h = high. Low is excluded.
+FIRE_CONFIDENCE_LEVELS = ("n", "h")
 
 # Reclass rules and expert weights. Thresholds are documented assumptions for
 # review, not values taken from the source files.
@@ -44,9 +46,9 @@ CRITERIA = {
         "reclass": {"type": "linear", "low": 0.0, "high": 50.0, "increasing": False},
         "weight": 0.25,
     },
-    "fire_count_mean": {
-        "unit": "forest/wildland fire occurrences per year, mean of last 5 years",
-        "reclass": {"type": "classes", "breaks": [10.0, 50.0], "scores": [1.0, 0.5, 0.0]},
+    "fire_alerts_per_1000km2_yr": {
+        "unit": "VIIRS fire alerts (confidence n/h) per 1000 km2 per year, mean of 2021-2025",
+        "reclass": {"type": "classes", "breaks": [0.25, 1.0], "scores": [1.0, 0.5, 0.0]},
         "weight": 0.25,
     },
     "mining_ha": {
@@ -84,32 +86,42 @@ def load_desert_change() -> Dict[str, float]:
     return {name: float(value) for name, value in change.dropna().items()}
 
 
-def load_fire_counts() -> Dict[str, float]:
-    """Mean fire occurrences over the last FIRE_WINDOW_YEARS with data, per region label."""
-    raw = _load_json(FIRE_PATH)
-    dims = raw["dimension"]
-    region_dim, year_dim = raw["id"]
-    regions = sorted(dims[region_dim]["category"]["index"].items(), key=lambda kv: kv[1])
-    years = sorted(dims[year_dim]["category"]["index"].items(), key=lambda kv: kv[1])
-    labels = dims[region_dim]["category"]["label"]
-    year_labels = dims[year_dim]["category"]["label"]
-    n_years = len(years)
-    values = raw["value"]
-    out: Dict[str, float] = {}
-    for code, r_idx in regions:
-        label = _nfc(labels[code].strip())
-        if label in FIRE_AGGREGATE_LABELS:
-            continue
-        recent = []
-        for code_y, y_idx in years:
-            year = int(year_labels[code_y])
-            value = values[r_idx * n_years + y_idx]
-            if value is not None:
-                recent.append((year, float(value)))
-        recent = sorted(recent, reverse=True)[:FIRE_WINDOW_YEARS]
-        if recent:
-            out[label] = float(np.mean([v for _, v in recent]))
-    return out
+def mean_annual_alerts(
+    alerts: pd.DataFrame, last_year: int = FIRE_LAST_COMPLETE_YEAR, window: int = FIRE_WINDOW_YEARS
+) -> float:
+    """Mean yearly VIIRS alert count over `window` years ending at `last_year`.
+
+    Only FIRE_CONFIDENCE_LEVELS are counted. Years without rows count as zero.
+    Counts are alert detections, not area burned.
+    """
+    kept = alerts[alerts["confidence__cat"].isin(FIRE_CONFIDENCE_LEVELS)]
+    yearly = kept.groupby("alert__year")["alert__count"].sum()
+    years = range(last_year - window + 1, last_year + 1)
+    return float(yearly.reindex(list(years), fill_value=0).mean())
+
+
+def alerts_per_1000km2(mean_alerts: float, area_km2: float) -> float:
+    """Alert density in alerts per 1000 km2 per year."""
+    return mean_alerts / area_km2 * 1000.0
+
+
+def _latest_valid_area_km2() -> Dict[str, float]:
+    frame = pd.DataFrame(_load_json(TRENDS_PATH)["records"])
+    frame["aimag"] = frame["aimag_name"].map(_nfc)
+    latest = frame.sort_values("year").groupby("aimag").tail(1)
+    return dict(zip(latest["aimag"], latest["valid_area_sqkm"].astype(float)))
+
+
+def load_fire_density() -> Dict[str, float]:
+    """Ömnögovi VIIRS alert density (alerts per 1000 km2 per year).
+
+    Returns an empty dict when the VIIRS file is not in data/omnogovi.
+    """
+    if not VIIRS_ALERTS_PATH.is_file():
+        return {}
+    alerts = pd.read_csv(VIIRS_ALERTS_PATH)
+    area = _latest_valid_area_km2()[OMNOGOVI]
+    return {OMNOGOVI: alerts_per_1000km2(mean_annual_alerts(alerts), area)}
 
 
 def load_mining_ha() -> Dict[str, float]:
@@ -129,7 +141,7 @@ def build_criteria_table() -> pd.DataFrame:
     sources = {
         "degradation_pct": load_degradation(),
         "desert_change_pct": load_desert_change(),
-        "fire_count_mean": load_fire_counts(),
+        "fire_alerts_per_1000km2_yr": load_fire_density(),
         "mining_ha": load_mining_ha(),
     }
     names = sorted(set().union(*(set(s) for s in sources.values())))
