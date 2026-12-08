@@ -622,11 +622,20 @@ HTML_PAGE = """
     .glow-amber { box-shadow: 0 0 25px -5px rgba(217, 119, 6, 0.35); }
     .tab-content { display: none; }
     .tab-content.active { display: block; }
-    .nav-btn.active,
+    .nav-btn.active {
+      background: #DCE878;
+      color: #141712;
+      box-shadow: none;
+      font-weight: 600;
+    }
     .side-btn.active {
       background: rgba(38, 31, 27, 0.95);
       color: #f7d38d;
       box-shadow: inset 0 0 0 1px rgba(191, 131, 70, 0.2);
+    }
+      color: #141712;
+      box-shadow: none;
+      font-weight: 600;
     }
     .omnogovi-jump {
       border: 1px solid rgba(191, 131, 70, 0.25);
@@ -995,6 +1004,27 @@ HTML_PAGE = """
     </section>
 
     <section id="database" class="tab-content space-y-6">
+      <div class="rounded-2xl border border-desert-border bg-desert-panel p-5">
+        <div class="flex flex-wrap items-center justify-between gap-3 mb-4">
+          <div>
+            <h2 class="text-base font-bold text-desert-100"><i class="fa-solid fa-plug text-accent-gold mr-2"></i> REST эндпойнтууд</h2>
+            <p class="text-xs text-desert-300 mt-1">Энэ апп үйлчилдэг API-ийн жагсаалт. Дарвал шинэ цонхонд нээгдэнэ.</p>
+          </div>
+        </div>
+        <div class="grid grid-cols-1 gap-3 md:grid-cols-2 xl:grid-cols-3 text-xs">
+          <a href="/api/summary" target="_blank" rel="noopener" class="rounded-xl border border-desert-border bg-desert-card p-4 hover:border-accent-amber/50 transition"><span class="inline-block rounded bg-desert-950 px-2 py-0.5 font-mono text-[10px] text-desert-300">GET</span> <span class="font-mono text-desert-100">/api/summary</span><p class="mt-2 text-desert-400">Улсын хэмжээний цөлжилт, газрын доройтлын нэгтгэл.</p></a>
+          <a href="/api/aimags" target="_blank" rel="noopener" class="rounded-xl border border-desert-border bg-desert-card p-4 hover:border-accent-amber/50 transition"><span class="inline-block rounded bg-desert-950 px-2 py-0.5 font-mono text-[10px] text-desert-300">GET</span> <span class="font-mono text-desert-100">/api/aimags</span><p class="mt-2 text-desert-400">Аймгийн жагсаалт.</p></a>
+          <a href="/api/province-desertification" target="_blank" rel="noopener" class="rounded-xl border border-desert-border bg-desert-card p-4 hover:border-accent-amber/50 transition"><span class="inline-block rounded bg-desert-950 px-2 py-0.5 font-mono text-[10px] text-desert-300">GET</span> <span class="font-mono text-desert-100">/api/province-desertification</span><p class="mt-2 text-desert-400">Аймаг тус бүрийн цөлжилтийн зэрэглэл.</p></a>
+          <a href="/api/satellite-land" target="_blank" rel="noopener" class="rounded-xl border border-desert-border bg-desert-card p-4 hover:border-accent-amber/50 transition"><span class="inline-block rounded bg-desert-950 px-2 py-0.5 font-mono text-[10px] text-desert-300">GET</span> <span class="font-mono text-desert-100">/api/satellite-land</span><p class="mt-2 text-desert-400">Trends.Earth хиймэл дагуулын 2000–2015 оны үзүүлэлт.</p></a>
+          <a href="/api/qgis-land-comparison" target="_blank" rel="noopener" class="rounded-xl border border-desert-border bg-desert-card p-4 hover:border-accent-amber/50 transition"><span class="inline-block rounded bg-desert-950 px-2 py-0.5 font-mono text-[10px] text-desert-300">GET</span> <span class="font-mono text-desert-100">/api/qgis-land-comparison</span><p class="mt-2 text-desert-400">QGIS-ээр тооцсон аймгуудын талбайн харьцуулалт.</p></a>
+          <a href="/api/geopackage" target="_blank" rel="noopener" class="rounded-xl border border-desert-border bg-desert-card p-4 hover:border-accent-amber/50 transition"><span class="inline-block rounded bg-desert-950 px-2 py-0.5 font-mono text-[10px] text-desert-300">GET</span> <span class="font-mono text-desert-100">/api/geopackage</span><p class="mt-2 text-desert-400">GeoPackage давхаргуудын мета мэдээлэл.</p></a>
+          <a href="/api/omnogovi/status" target="_blank" rel="noopener" class="rounded-xl border border-desert-border bg-desert-card p-4 hover:border-accent-amber/50 transition"><span class="inline-block rounded bg-desert-950 px-2 py-0.5 font-mono text-[10px] text-desert-300">GET</span> <span class="font-mono text-desert-100">/api/omnogovi/status</span><p class="mt-2 text-desert-400">Өмнөговийн оролтын файлуудын бэлэн байдал.</p></a>
+          <div class="rounded-xl border border-desert-border bg-desert-card p-4"><span class="inline-block rounded bg-accent-amber px-2 py-0.5 font-mono text-[10px] text-desert-950">POST</span> <span class="font-mono text-desert-100">/api/omnogovi/run</span><p class="mt-2 text-desert-400">WLC тохиромжтой байдлыг шалгуур бүрээр тооцоолно. Өмнөговь хуудасны «Шинжилгээ ажиллуулах» товчоор дуудна.</p></div>
+          <a href="/api/omnogovi/database-suitability" target="_blank" rel="noopener" class="rounded-xl border border-desert-border bg-desert-card p-4 hover:border-accent-amber/50 transition"><span class="inline-block rounded bg-desert-950 px-2 py-0.5 font-mono text-[10px] text-desert-300">GET</span> <span class="font-mono text-desert-100">/api/omnogovi/database-suitability</span><p class="mt-2 text-desert-400">Аймаг тус бүрийн доройтол, галын дохио, уул уурхайн шалгуур.</p></a>
+          <a href="/api/omnogovi/gdd" target="_blank" rel="noopener" class="rounded-xl border border-desert-border bg-desert-card p-4 hover:border-accent-amber/50 transition"><span class="inline-block rounded bg-desert-950 px-2 py-0.5 font-mono text-[10px] text-desert-300">GET</span> <span class="font-mono text-desert-100">/api/omnogovi/gdd</span><p class="mt-2 text-desert-400">Өсөлтийн улирлын дулааны нийлбэр (GDD). Огноо шаардана.</p></a>
+        </div>
+      </div>
+
       <div class="rounded-2xl border border-desert-border bg-desert-panel p-5">
         <div class="flex flex-wrap items-center justify-between gap-3 mb-3">
           <div>
